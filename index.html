@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>엠에스 치과교정과 치과의원 | 선정릉 · 역삼 투명교정 · 교정 상담</title>
+<meta name="description" content="선정릉·역삼 치과교정과 엠에스 치과교정과 치과의원. 투명교정·브라켓 교정 상담, 비급여 진료비 안내, 오시는 길.">
+<meta name="theme-color" content="#fbfbf8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbfbf8;--bg2:#f0f2ed;--ink:#15221c;--sub:#4a5a52;--dim:#7f8d86;--ac:#1f8a62;--deep:#14503b;--line:#dde3db;--soft:#e4f0e9}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:var(--ink);background:#eceee8;line-height:1.75;font-size:16.5px;word-break:keep-all;overflow-x:hidden}
+.page{max-width:1120px;margin:0 auto;background:var(--bg);position:relative;overflow-x:clip}
+img{display:block;max-width:100%}a{color:inherit}
+.prog{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--ac);transform-origin:0 50%;transform:scaleX(0);z-index:90}
+.hud{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:1120px;z-index:70;display:flex;justify-content:space-between;align-items:center;padding:16px 24px 20px;pointer-events:none;background:linear-gradient(180deg,rgba(251,251,248,.97) 55%,rgba(251,251,248,0))}
+.hud .lg{font-family:'Noto Serif KR',serif;font-weight:600;font-size:19px;letter-spacing:.1em;color:var(--ink)}
+.hud .lg small{font-family:'Noto Sans KR';font-size:12px;letter-spacing:.14em;color:var(--dim);margin-left:10px;font-weight:400}
+.hud .pg{font-family:'EB Garamond','Noto Serif KR',serif;font-size:16px;letter-spacing:.26em;color:var(--sub)}
+/* 한 화면에 하나씩 */
+.slide{position:relative;min-height:max(84svh,620px);display:flex;align-items:center;background:var(--bg)}
+.slide.g{background:var(--bg2)}
+.sin{width:100%;padding:96px 24px 128px;display:grid;gap:30px;align-items:center}
+.kick{font-size:14px;font-weight:700;letter-spacing:.16em;color:var(--ac);margin-bottom:14px}
+.idx{font-family:'EB Garamond',serif;letter-spacing:.3em;font-size:16px;color:var(--ac);margin-bottom:16px}
+h2.st{font-family:'Noto Serif KR',serif;font-weight:600;font-size:clamp(33px,9vw,40px);line-height:1.3;letter-spacing:-.02em;color:var(--ink)}
+h2.st .tl{display:block}
+h2.st em{font-style:normal;color:var(--ac)}
+.vline{width:48px;height:3px;border-radius:3px;background:var(--ac);margin:24px 0 20px;transform-origin:0 50%}
+.en{font-family:'EB Garamond','Noto Serif KR',serif;font-style:italic;font-size:20px;color:var(--ac);margin-bottom:12px}
+.ko{font-size:17px;line-height:1.9;color:var(--sub)}
+.kw{margin-top:22px;font-family:'EB Garamond','Noto Sans KR',serif;font-size:12.5px;letter-spacing:.22em;color:var(--dim);text-transform:uppercase}
+.vis{position:relative}
+.pc{border-radius:26px;overflow:hidden;background:#dfe5de;box-shadow:0 26px 50px -26px rgba(20,60,45,.45);aspect-ratio:4/5}
+.pc img{width:100%;height:100%;object-fit:cover;transform:scale(1.14)}
+.dgc{background:#fff;border:1px solid var(--line);border-radius:26px;padding:44px 28px;display:flex;justify-content:center;align-items:center;aspect-ratio:5/4;color:var(--ac);box-shadow:0 22px 44px -28px rgba(20,60,45,.35)}
+.dg{width:100%;max-width:320px}
+.chp{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chp div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 18px;font-family:'Noto Serif KR',serif;font-weight:600;font-size:19px;color:var(--ink)}
+.chp div b{display:block;font-family:'EB Garamond',serif;font-weight:500;color:var(--ac);letter-spacing:.18em;font-size:14px;margin-bottom:6px}
+/* 등장 효과 */
+h2 .wd{display:inline-block;white-space:nowrap}h2 .ch{display:inline-block}
+.js .slide:not(.in) h2 .ch{opacity:0;transform:translateY(.8em)}
+.js .slide h2 .ch{transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*38ms)}
+.js .slide:not(.in) .vline{transform:scaleX(0)}.js .slide .vline{transition:transform .9s .5s cubic-bezier(.2,.7,.2,1)}
+.js .slide:not(.in) :is(.en,.ko,.kw,.idx,.kick,.chp div){opacity:0;transform:translateY(18px)}
+.js .slide :is(.en,.ko,.kw,.idx,.kick,.chp div){transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .slide .en{transition-delay:.65s}.js .slide .ko{transition-delay:.8s}.js .slide .kw{transition-delay:.95s}.js .slide .kick{transition-delay:.05s}
+.js .slide:not(.in) .chp div:nth-child(n){transition-delay:0s}.js .slide.in .chp div:nth-child(1){transition-delay:.5s}.js .slide.in .chp div:nth-child(2){transition-delay:.6s}.js .slide.in .chp div:nth-child(3){transition-delay:.7s}.js .slide.in .chp div:nth-child(4){transition-delay:.8s}
+.js .slide:not(.in) .pc{opacity:0;clip-path:inset(10% 6% 10% 6% round 26px)}.js .slide .pc{transition:opacity .9s .2s ease,clip-path 1.1s .2s cubic-bezier(.2,.7,.2,1)}
+.js .slide.in .pc{clip-path:inset(0 0 0 0 round 26px)}
+.js .slide:not(.in) :is(.dgc,.fs){opacity:0;transform:translateY(30px) scale(.97)}.js .slide :is(.dgc,.fs){transition:opacity .9s .25s ease,transform 1s .25s cubic-bezier(.2,.9,.3,1.1)}
+/* 처음 방문 */
+.fs{list-style:none;position:relative}
+.fs li{position:relative;padding:0 0 30px 74px}
+.fs li:before{content:"";position:absolute;left:24px;top:50px;bottom:6px;width:2px;background:var(--line)}.fs li:last-child:before{display:none}
+.fs .n{position:absolute;left:0;top:-2px;font-family:'EB Garamond','Noto Serif KR',serif;font-size:40px;line-height:1;color:var(--ac)}
+.fs h3{font-family:'Noto Serif KR',serif;font-weight:600;font-size:21px;color:var(--ink);margin-bottom:3px}
+.fs p{font-size:16px;color:var(--sub);line-height:1.8}
+/* 정보 칸 */
+.info{padding:86px 24px 44px;background:var(--bg2)}
+.info .eb{font-family:'EB Garamond',serif;font-style:italic;font-size:20px;color:var(--ac);margin-bottom:8px}
+.info h2.st{font-size:clamp(30px,8vw,36px)}
+.info .lead{margin-top:14px;color:var(--sub);font-size:16px;line-height:1.85}
+.acc{margin-top:26px}
+.ai{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:10px;overflow:hidden}
+.ai button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;align-items:center;gap:14px;padding:19px 18px;font-family:'Noto Serif KR',serif;font-weight:600;font-size:18.5px;line-height:1.4;color:var(--ink)}
+.ai button .n{font-family:'EB Garamond',serif;font-size:15px;color:var(--ac);letter-spacing:.14em;min-width:26px;font-weight:500}
+.ai button .pm{margin-left:auto;width:22px;height:22px;position:relative;flex:0 0 22px}
+.ai button .pm:before,.ai button .pm:after{content:"";position:absolute;left:3px;right:3px;top:10px;height:2px;background:var(--ac);transition:transform .45s}
+.ai button .pm:after{transform:rotate(90deg)}.ai.open button .pm:after{transform:rotate(0)}
+.ai .pn{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s cubic-bezier(.2,.7,.2,1)}.ai.open .pn{grid-template-rows:1fr}.ai .pn>div{overflow:hidden}.ai .pi{padding:2px 18px 22px}
+table.pt{width:100%;border-collapse:collapse;margin:10px 0;font-size:16px;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+table.pt th,table.pt td{padding:13px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.55}
+table.pt thead th{background:var(--deep);color:#fff;font-size:14px;letter-spacing:.04em;font-weight:600}
+table.pt tbody th,table.pt tr>th:first-child{font-weight:600;color:var(--ink);background:#f6f8f4}
+table.pt td{font-weight:600;color:var(--deep)}
+table.pt tr:last-child th,table.pt tr:last-child td{border-bottom:0}
+table.pt tr>:first-child{width:42%;padding-right:6px}table.pt.w tr>:first-child{width:auto}table.pt.w tr>:last-child{width:30%;white-space:nowrap;padding-left:6px}
+table.pt small{display:block;font-weight:400;font-size:14.5px;color:var(--sub);margin-top:3px;line-height:1.55}
+.ai h4{font-family:'Noto Serif KR',serif;font-size:18px;margin:20px 0 6px;font-weight:600;color:var(--ink)}
+.ai h4 i,table.pt i{font-style:normal;font-weight:400;font-size:14px;color:var(--dim);margin-left:6px}
+.fl{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:10px 0}.fr{padding:14px 15px;border-bottom:1px solid var(--line)}.fr:last-child{border:0}.fr b{display:block;font-weight:700;font-size:16.5px;margin-bottom:4px;color:var(--ink)}.fr span{display:block;font-weight:500;color:var(--deep);font-size:16px;line-height:1.65}.fr i{font-style:normal;font-weight:400;font-size:14px;color:var(--dim);margin-left:4px}
+.tg{display:inline-block;margin-top:6px;font-size:12.5px;font-weight:700;border-radius:99px;padding:1px 10px;background:var(--soft);color:var(--deep)}.tg.nb{background:var(--deep);color:#fff}
+p.nt{font-size:15px;color:var(--sub);line-height:1.75;margin:6px 0 4px}
+.feenote{margin-top:22px;font-size:15px;color:var(--sub);line-height:1.75}
+.info .sub{margin-top:64px}
+.door{margin-top:26px;display:flex;flex-direction:column;gap:12px;border:1px solid var(--line);border-radius:16px;padding:10px 10px 14px;background:#fff;overflow:hidden}
+.door img{width:100%;aspect-ratio:1500/393;object-fit:cover;border-radius:10px}
+.door div{padding:0 4px}
+.rg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}
+.rg figure{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:0}
+.rg figure:first-child{grid-column:1/-1}
+.rg img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;display:block}
+.rg figure:first-child img{aspect-ratio:5/4}
+.rg figcaption{padding:2px 10px 12px;font-size:13px;color:var(--sub);text-align:center;line-height:1.5;text-wrap:balance}
+.rg figcaption b{display:block;font-size:14.5px;color:var(--ink);font-weight:600}
+.door div{font-size:15px;line-height:1.65;color:var(--sub)}.door b{display:block;font-family:'Noto Serif KR',serif;font-size:18px;color:var(--ink);font-weight:600}
+.dl{margin-top:20px;border-top:1px solid var(--line)}.dl div{display:flex;gap:14px;padding:15px 2px;border-bottom:1px solid var(--line);font-size:16px}
+.dl dt{flex:0 0 66px;color:var(--ac);font-size:14px;font-weight:700;padding-top:2px}.dl dd{flex:1;line-height:1.65}
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;border-radius:14px;font-weight:700;text-decoration:none;font-family:inherit;transition:transform .25s}
+.btn:active{transform:scale(.97)}
+.btns{display:flex;gap:10px;margin-top:24px}.btns .btn{flex:1;height:54px;font-size:16.5px}
+.btns .p{background:var(--ac);color:#fff;box-shadow:0 10px 22px -12px rgba(31,138,98,.8)}.btns .g{border:1.5px solid var(--deep);color:var(--deep);background:#fff}
+footer{background:#14221b;color:#c3d0c8;padding:40px 24px 130px;font-size:14.5px;line-height:1.85}
+footer .lg{font-family:'Noto Serif KR',serif;font-size:19px;color:#fff;margin-bottom:10px;font-weight:600;letter-spacing:.06em}
+footer .disc{margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,.16);color:#9fb0a6;font-size:13.5px}
+/* 하단 고정 띠(폰·PC 모두) */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:80;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-top:1px solid var(--line);box-shadow:0 -10px 26px -16px rgba(20,60,45,.4)}
+.bar .in{max-width:560px;margin:0 auto;display:flex;gap:8px}
+.bar .btn{height:56px;font-size:16.5px;flex:1 1 0;min-width:0;white-space:nowrap}
+.bar .btn.bk{flex:1.55;background:var(--ac);color:#fff;box-shadow:0 8px 18px -8px rgba(31,138,98,.85);animation:pulse 2.6s 1.2s ease-in-out 3}
+.bar .btn.ms{flex:1.1;background:#fff;color:var(--deep);border:1.5px solid var(--deep)}
+.bar .btn.tl2{flex:.8;background:var(--deep);color:#fff}
+@keyframes pulse{0%,100%{box-shadow:0 8px 18px -8px rgba(31,138,98,.85),0 0 0 0 rgba(31,138,98,.45)}50%{box-shadow:0 8px 18px -8px rgba(31,138,98,.85),0 0 0 9px rgba(31,138,98,0)}}
+.pp{opacity:0}.pp.in2{animation:pop .8s cubic-bezier(.2,.9,.3,1.15) both}
+@keyframes pop{0%{opacity:0;translate:0 46px;scale:.94}62%{opacity:1;translate:0 -9px;scale:1.012}100%{opacity:1;translate:0 0;scale:1}}
+.acc>.ai,.door,.fs li,.chp div,.dgc{transition:scale .16s ease}.acc>.ai:active,.door:active,.fs li:active,.chp div:active,.dgc:active{scale:.97}
+/* PC 1440: 글 왼쪽 · 사진/그림 오른쪽 */
+@media (min-width:900px){
+  body{font-size:17.5px}
+  .sin{grid-template-columns:1fr 1fr;gap:80px;padding:120px 64px 140px}
+  h2.st{font-size:56px}.en{font-size:24px}.ko{font-size:19px}
+  .slide.rv .vis{order:-1}
+  .pc{aspect-ratio:4/4.6;max-height:70vh}
+  .info{padding:110px 64px 60px}.info>*{max-width:900px;margin-left:auto;margin-right:auto}
+  .info h2.st{font-size:44px}
+  .hud{padding:18px 64px 22px}.hud .lg{font-size:21px}
+  .bar .btn{height:60px;font-size:17.5px}
+  footer{padding:50px 64px 140px}
+}
+@media (prefers-reduced-motion:reduce){.js .slide:not(.in) *{opacity:1!important;transform:none!important;clip-path:none!important}.js .slide *{transition:none!important}.pp{opacity:1}.pp.in2{animation:none}.bar .btn.bk{animation:none}html{scroll-behavior:auto}.pc img{transform:none}}
+.doc{margin-top:22px;padding:14px 18px 14px;border-left:3px solid var(--ac);background:rgba(255,255,255,.72);border-radius:0 14px 14px 0;max-width:560px}.doc b{display:block;font-size:13px;letter-spacing:.12em;color:var(--ac);font-weight:700;margin-bottom:6px}.doc ul{list-style:none;margin:0;padding:0}.doc li{font-size:15px;line-height:1.65;color:var(--ink);padding:2px 0 2px 14px;position:relative;word-break:keep-all}.doc li::before{content:"";position:absolute;left:0;top:.82em;width:5px;height:5px;border-radius:50%;background:var(--ac)}
+.cert{display:grid;gap:14px;margin-top:18px}
+.cert .lbtn{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;padding:0;cursor:zoom-in}
+.cert .lbtn>img{width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;background:#fff;display:block}.cert .cap .mark{float:left;width:52px;height:52px;margin:0 12px 0 0;border-radius:50%;object-fit:cover;border:1px solid var(--line)}.cert .cap::after{content:"";display:block;clear:both}
+.cert .cap{display:block;padding:12px 14px 14px;font-size:15px;line-height:1.5;color:var(--ink)}.cert .cap b{display:block;font-weight:600}
+.tap{display:block;margin-top:3px;font-size:12.5px;color:var(--ac);font-weight:600}
+@media(min-width:760px){.cert{grid-template-columns:repeat(3,1fr)}}
+.feeimg{display:block;width:100%;margin:16px 0 8px;padding:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;text-align:left;cursor:zoom-in}
+.feeimg img{width:100%;height:auto;display:block}.feeimg .tap{padding:10px 14px 12px}
+#lb{position:fixed;inset:0;z-index:300;background:rgba(10,24,18,.97);display:none}#lb.on{display:block}
+#lb .scr{position:absolute;inset:0;overflow:auto;-webkit-overflow-scrolling:touch}
+#lb img{display:block;margin:64px auto 48px;width:min(96vw,1000px);height:auto;background:#fff}
+#lb.wide img{width:clamp(960px,260vw,2300px);max-width:none;margin-left:12px;margin-right:12px}
+@media(min-width:900px){#lb.wide img{width:min(96vw,1700px);margin-left:auto;margin-right:auto}}
+#lbx{position:fixed;top:12px;right:12px;z-index:310;height:44px;padding:0 18px;border-radius:99px;background:#fff;color:#14392c;font-weight:700;font-size:15px;border:0;cursor:pointer}
+#lbh{position:fixed;left:0;right:0;bottom:10px;z-index:310;text-align:center;color:#d6e6dd;font-size:13px;pointer-events:none}
+.cert{grid-template-columns:repeat(3,1fr)!important;gap:10px!important}.cert .lbtn>img{aspect-ratio:3/4!important}.cert .cap{padding:8px 8px 10px!important;font-size:12.5px!important;line-height:1.4}.cert .cap .mark,.cert .cap .tap{display:none!important}.cert .cap b{font-weight:600}
+.rv2{display:grid;gap:22px;margin-top:22px;align-items:start}@media(min-width:760px){.rv2{grid-template-columns:260px 1fr;gap:34px}}.rvq{margin:0;text-align:center}.rvq img{width:min(260px,70vw);height:auto;margin:0 auto;border-radius:14px;background:#fff}.rvq figcaption{margin-top:10px;font-weight:800;color:#14503b}.rvs{display:grid;gap:12px}.rvb{border:1px solid #bcd0c6;border-radius:14px;padding:16px 18px;background:#fff}.rvb.on{background:#f1f6f3;border-color:#14503b}.rvt{display:inline-block;padding:4px 12px;border-radius:8px;background:#111;color:#fff;font-size:14.5px}.rvb.on .rvt{background:#14503b}.rvn{margin-left:10px;font-size:13px;color:#555}.rvb ol{margin:12px 0 0 0;padding:0;list-style:none;counter-reset:n}.rvb li{counter-increment:n;font-weight:700;font-size:15.5px;line-height:1.5;margin-bottom:8px}.rvb li:before{content:counter(n) ". ";color:#14503b}.rvb li small{display:block;font-weight:500;font-size:12.5px;color:#666;margin-left:18px}.rvf{font-size:12.5px;color:#666}
+
+/* 개편 추가 스타일: 상단 빠른 메뉴 · 일반진료 · 영상 아카이브 · 공식 채널 6종 */
+.hud{gap:12px;flex-wrap:wrap}
+.navchips{display:flex;gap:6px;overflow-x:auto;pointer-events:auto;scrollbar-width:none;-ms-overflow-style:none;padding:2px 0}
+.navchips::-webkit-scrollbar{display:none}
+.navchips a{flex:0 0 auto;text-decoration:none;font-size:12.5px;font-weight:600;color:var(--deep);background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:99px;padding:5px 12px;transition:background .2s,color .2s,border-color .2s}
+.navchips a:hover,.navchips a:active{background:var(--deep);color:#fff;border-color:var(--deep)}
+.cert{grid-template-columns:repeat(2,1fr)!important;gap:10px!important}
+@media(min-width:760px){.cert{grid-template-columns:repeat(4,1fr)!important}}
+.vgrid{display:grid;gap:14px;margin-top:24px}
+@media(min-width:760px){.vgrid{grid-template-columns:repeat(2,1fr);gap:16px}}
+.vcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;transition:transform .16s ease,border-color .2s}
+.vcard:hover{border-color:var(--ac)}
+.vcard .vtop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.vbadge{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--soft);color:var(--deep)}
+.vcard h3{font-family:'Noto Serif KR',serif;font-size:17.5px;font-weight:600;line-height:1.45;color:var(--ink)}
+.vcard p.vsum{font-size:14.5px;line-height:1.7;color:var(--sub);flex:1}
+.vcard a.vlink{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:42px;border-radius:11px;background:#f4f7f4;border:1px solid var(--line);color:var(--deep);font-size:14px;font-weight:700;text-decoration:none}
+.vcard a.vlink:hover{background:var(--deep);color:#fff;border-color:var(--deep)}
+.chgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
+@media(min-width:760px){.chgrid{grid-template-columns:repeat(3,1fr)}}
+.chbtn{display:flex;align-items:center;justify-content:space-between;padding:13px 14px;border-radius:13px;background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:14.5px;font-weight:600;transition:border-color .2s,background .2s}
+.chbtn small{font-size:12px;color:var(--ac);font-weight:700}
+.chbtn:hover{border-color:var(--ac);background:var(--soft)}
+</style>
+<link rel="canonical" href="https://msortho.kr/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="엠에스 치과교정과 치과의원 | 선정릉 · 역삼 치과교정과 전문의">
+<meta property="og:description" content="선정릉역 4번 출구 도보 2분. 보건복지부 인증 치과교정과 전문의 김소민 대표원장이 상담부터 치료 마무리까지 1:1 직접 진료합니다.">
+<meta property="og:url" content="https://msortho.kr/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Dentist",
+      "name": "엠에스치과교정과치과의원",
+      "alternateName": "엠에스치과교정과의원",
+      "url": "https://msortho.kr/",
+      "telephone": "+82-10-5862-7528",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "선릉로107길 7, 2층 201호 (역삼동)",
+        "addressLocality": "강남구",
+        "addressRegion": "서울특별시",
+        "postalCode": "06145",
+        "addressCountry": "KR"
+      },
+      "openingHoursSpecification": [
+        {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "10:00", "closes": "19:00"},
+        {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "14:30", "closes": "19:00"}
+      ],
+      "sameAs": [
+        "https://m.place.naver.com/hospital/2055760953/home",
+        "https://m.booking.naver.com/booking/16/bizes/1783010",
+        "https://pf.kakao.com/_iqxgFX",
+        "https://www.instagram.com/ms.ortho/",
+        "https://www.youtube.com/@김원장-f5w",
+        "https://www.facebook.com/profile.php?id=61596475719836",
+        "https://www.daangn.com/kr/local-profile/rhphci3wgk68/"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "평일 야간이나 일요일에도 교정 상담이 가능한가요?", "acceptedAnswer": {"@type": "Answer", "text": "정규 진료시간(평일 10:00~19:00, 토 14:30~19:00) 외 평일 야간이나 일요일 상담이 필요하신 경우 카카오톡 채널로 사전 문의 주시면 일정을 조율해 별도 예약으로 진행합니다."}},
+        {"@type": "Question", "name": "상담실장이 상담하나요, 원장님이 직접 상담하나요?", "acceptedAnswer": {"@type": "Answer", "text": "치과교정과 전문의 김소민 대표원장이 첫 상담부터 정밀진단, 치료 마무리까지 1:1로 직접 진행합니다."}},
+        {"@type": "Question", "name": "주차는 어디에 할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "건물 내 별도 주차장은 없으며 도보 8분 거리 강남치매안심센터 공영주차장 등 인근 공영주차장을 이용하실 수 있습니다. 선정릉역 4번 출구에서 도보 2분 거리입니다."}},
+        {"@type": "Question", "name": "인비절라인과 엔젤얼라이너의 차이는 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "두 장치 모두 투명교정 장치이며, 3D 구강스캔 및 정밀진단 후 치아 이동 범위와 구강 상태에 맞춰 원장님이 직접 비교 안내해 드립니다."}}
+      ]
+    }
+  ]
+}
+</script>
+</head><body>
+<div class="prog"></div>
+<div class="hud"><div class="lg">엠에스 <small>치과교정과 치과의원</small></div><nav class="navchips" aria-label="주요 메뉴"><a href="#intro">원장·소개</a><a href="#care">진료안내</a><a href="#videos">영상·칼럼</a><a href="#fee">진료비</a><a href="#faq">FAQ</a><a href="#visit">오시는길·채널</a></nav></div>
+<div class="page">
+<section class="slide " data-n="1" id="intro"><div class="sin"><div class="tx"><div class="kick">선정릉 · 역삼 치과교정과</div><h2 class="st"><span class="tl">엠에스</span><span class="tl"><em>치과교정과</em> 치과의원</span></h2><div class="vline"></div><p class="en">Orthodontics · Seonjeongneung</p><p class="ko">구강 상태를 살피고 진단 자료를 모은 뒤,<br>개인별 치료계획을 설명해 드립니다.</p><p class="kw">Clear aligner · Bracket · MTA · Retainer</p><div class="doc"><b>원장 소개</b><ul><li>보건복지부 인증 치과교정과 전문의</li><li>서울대학교 치과대학 졸업</li><li>일본 도호쿠대학(Tohoku University) 치과교정과 레지던트 수료</li><li>차의과학대학교 의학전문대학원 치과학교실 외래교수 (현재 재임 중)</li></ul></div></div><div class="vis"><div class="pc"><img src="img/room.jpg" alt="엠에스 치과교정과 치과의원 진료실"></div></div></div></section>
+<section class="slide g rv" data-n="2" id="care"><div class="sin"><div class="tx"><h2 class="st"><span class="tl">내 치아에 맞춘 교정,</span><span class="tl"><em>상담부터</em> 차분하게</span></h2><div class="vline"></div><p class="en">Calm consultation first</p><p class="ko">투명교정부터 브라켓 · MTA · 유지장치까지,<br>개인별 치료계획에 따라 안내합니다.</p></div><div class="vis"><div class="chp"><div>투명교정</div><div>브라켓 교정</div><div>MTA 교정</div><div>유지장치</div></div></div></div></section>
+<section class="slide " data-n="3"><div class="sin"><div class="tx"><h2 class="st"><span class="tl">진단 자료를</span><span class="tl"><em>먼저</em> 모읍니다</span></h2><div class="vline"></div><p class="en">Diagnosis comes first</p><p class="ko">구강검진과 파노라마 촬영,<br>구강 3D 스캔 등으로 진단 자료를 분석합니다.</p><p class="kw">Panorama · 3D scan · Diagnosis</p></div><div class="vis"><div class="pc"><img src="img/ct4.jpg" alt="엠에스 치과교정과 치과의원 파노라마 CT 검사 공간"></div></div></div></section>
+<section class="slide rv" data-n="4"><div class="sin"><div class="tx"><h2 class="st"><span class="tl">투명교정</span></h2><div class="vline"></div><p class="en">Clear Aligner</p><p class="ko">투명한 장치로 치아를 단계별로 움직이는 교정입니다.<br>장치 종류와 치료계획은 정밀진단 뒤에 안내합니다.</p><p class="kw">Invisalign · Angel Aligner</p></div><div class="vis"><div class="dgc"><svg class="dg" viewBox="0 0 66 46" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="2.5" y="9" width="61" height="28" rx="13" stroke-dasharray="2.5 3" opacity=".75"/><rect x="6" y="14" width="9" height="19" rx="4" /><rect x="17" y="14" width="9" height="19" rx="4" /><rect x="28" y="14" width="9" height="19" rx="4" /><rect x="39" y="14" width="9" height="19" rx="4" /><rect x="50" y="14" width="9" height="19" rx="4" /></svg></div></div></div></section>
+<section class="slide g " data-n="5"><div class="sin"><div class="tx"><h2 class="st"><span class="tl">브라켓 교정</span></h2><div class="vline"></div><p class="en">Bracket</p><p class="ko">고정식 브라켓 장치를 이용한 교정치료입니다.<br>발치 여부와 치료 기간은 개인별 치료계획에 따라 안내합니다.</p><p class="kw">Extraction · Non-extraction</p></div><div class="vis"><div class="dgc"><svg class="dg" viewBox="0 0 66 46" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="6" y="14" width="9" height="19" rx="4" opacity=".7"/><rect x="17" y="14" width="9" height="19" rx="4" opacity=".7"/><rect x="28" y="14" width="9" height="19" rx="4" opacity=".7"/><rect x="39" y="14" width="9" height="19" rx="4" opacity=".7"/><rect x="50" y="14" width="9" height="19" rx="4" opacity=".7"/><rect x="8.5" y="20" width="4.5" height="4.5" rx="1" fill="currentColor"/><rect x="19.5" y="20" width="4.5" height="4.5" rx="1" fill="currentColor"/><rect x="30.5" y="20" width="4.5" height="4.5" rx="1" fill="currentColor"/><rect x="41.5" y="20" width="4.5" height="4.5" rx="1" fill="currentColor"/><rect x="52.5" y="20" width="4.5" height="4.5" rx="1" fill="currentColor"/><path d="M6 22.3H60"/></svg></div></div></div></section>
+<section class="slide rv" data-n="6"><div class="sin"><div class="tx"><h2 class="st"><span class="tl">MTA 교정</span></h2><div class="vline"></div><p class="en">MTA</p><p class="ko">부분적인 치아 배열 개선을 위해 MTA 장치를 사용하는 치료입니다.<br>구강 상태와 교합 평가 후 가능 여부를 결정합니다.</p><p class="kw">One arch · Both arches</p></div><div class="vis"><div class="dgc"><svg class="dg" viewBox="0 0 66 46" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="6" y="14" width="9" height="19" rx="4" opacity=".35"/><rect x="17" y="14" width="9" height="19" rx="4" opacity=".35"/><rect x="28" y="14" width="9" height="19" rx="4" opacity=".35"/><rect x="39" y="14" width="9" height="19" rx="4" opacity=".35"/><rect x="50" y="14" width="9" height="19" rx="4" opacity=".35"/><rect x="17" y="14" width="9" height="19" rx="4"/><rect x="28" y="14" width="9" height="19" rx="4"/><rect x="39" y="14" width="9" height="19" rx="4"/><path d="M10 41H56M52 38l4 3-4 3"/></svg></div></div></div></section>
+<section class="slide g " data-n="7"><div class="sin"><div class="tx"><h2 class="st"><span class="tl">유지장치</span></h2><div class="vline"></div><p class="en">Retainer</p><p class="ko">교정 후 치아 위치를 유지하는 장치입니다.<br>부착식 · 가철성 · 투명 유지장치 중 상태에 맞게 안내합니다.</p><p class="kw">Fixed · Removable · Clear</p></div><div class="vis"><div class="dgc"><svg class="dg" viewBox="0 0 66 46" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="6" y="14" width="9" height="19" rx="4" opacity=".7"/><rect x="17" y="14" width="9" height="19" rx="4" opacity=".7"/><rect x="28" y="14" width="9" height="19" rx="4" opacity=".7"/><rect x="39" y="14" width="9" height="19" rx="4" opacity=".7"/><rect x="50" y="14" width="9" height="19" rx="4" opacity=".7"/><path d="M9 29H57" stroke-width="2"/><circle cx="10.5" cy="29" r="1.4" fill="currentColor"/><circle cx="21.5" cy="29" r="1.4" fill="currentColor"/><circle cx="32.5" cy="29" r="1.4" fill="currentColor"/><circle cx="43.5" cy="29" r="1.4" fill="currentColor"/><circle cx="54.5" cy="29" r="1.4" fill="currentColor"/></svg></div></div></div></section>
+<section class="slide rv" data-n="7b"><div class="sin"><div class="tx"><h2 class="st"><span class="tl">구강검진 ·</span><span class="tl"><em>일반</em> 진료</span></h2><div class="vline"></div><p class="en">General Care &amp; Scaling</p><p class="ko">연 1회 건강보험 스케일링부터 구강검진,<br>충치 · 실란트 · 시린치아 진료까지 원장 1인이 직접 봅니다.</p><p class="kw">Scaling · Check-up · Cavity · Sealant</p></div><div class="vis"><div class="chp"><div>건강보험 스케일링</div><div>구강검진</div><div>충치 · 레진</div><div>실란트 · 시린치아</div></div></div></div></section>
+<section class="slide g rv" data-n="8"><div class="sin"><div class="tx"><h2 class="st"><span class="tl">대기 공간</span></h2><div class="vline"></div><p class="en">Waiting area</p><p class="ko">진료 전, 차분히 기다리는 공간입니다.</p><p class="kw">Reception</p></div><div class="vis"><div class="pc"><img src="img/wait.jpg" alt="엠에스 치과교정과 치과의원 대기 공간" style="object-position:50% 12%"></div></div></div></section>
+<section class="slide " data-n="9"><div class="sin"><div class="tx"><h2 class="st"><span class="tl">처음</span><span class="tl">방문하시면</span></h2><div class="vline"></div><p class="en">First visit</p><p class="ko">예약부터 치료계획 안내까지<br>세 단계로 진행됩니다.</p></div><div class="vis"><ol class="fs"><li><h3>예약</h3><p>네이버 예약 또는 전화·문자로 방문 시간을 정합니다.</p></li><li><h3>구강검진 · 교정진단</h3><p>구강 상태를 확인하고, 파노라마 · 구강 3D 스캔 등 교정 진단 자료를 모아 분석합니다.</p></li><li><h3>치료계획 안내</h3><p>진단을 바탕으로 개인별 치료계획과 비용을 안내합니다. 충분히 이해하신 뒤에 정하세요.</p></li></ol></div></div></section>
+
+<section class="slide info" data-n="10" id="info" style="display:block;min-height:0"><div class="sub" id="cert" style="margin:0 0 54px"><div class="eb">Credentials</div><h2 class="st"><span class="tl">자격 · 학력</span></h2>
+<p class="nt">증서 사진을 누르면 크게 볼 수 있어요. 이름, 생년월일, 번호 등 개인정보는 가렸습니다.</p>
+<div class="cert">
+<button type="button" class="lbtn" data-lb="img/cert_snu.jpg" data-alt="서울대학교 치과대학 졸업증서(개인정보 가림)"><img src="img/cert_snu.jpg" alt="서울대학교 치과대학 졸업증서 전체(개인정보 가림)" loading="lazy" width="1421" height="2048"><span class="cap"><img class="mark" src="img/cert_snu_mark.jpg" alt="서울대학교 교표" width="300" height="300"><b>서울대학교 치과대학 졸업증서</b><span class="tap">눌러서 크게 보기</span></span></button>
+<button type="button" class="lbtn" data-lb="img/cert_tohoku.jpg" data-alt="도호쿠대학 치과교정과 레지던트 수료증(개인정보 가림)"><img src="img/cert_tohoku.jpg" alt="도호쿠대학 병원 교정과 수료증 전체(개인정보 가림)" loading="lazy" width="1441" height="2048"><span class="cap"><b>도호쿠대학(Tohoku University) 치과교정과 레지던트 수료증</b><span class="tap">눌러서 크게 보기</span></span></button>
+<button type="button" class="lbtn" data-lb="img/cert_mohw.jpg" data-alt="보건복지부 치과의사전문의 자격증(개인정보 가림)"><img src="img/cert_mohw.jpg" alt="보건복지부 치과의사전문의 자격증 전체(개인정보 가림)" loading="lazy" width="1431" height="2048"><span class="cap"><b>보건복지부 인증 치과교정과 전문의 자격증</b><span class="tap">눌러서 크게 보기</span></span></button>
+<button type="button" class="lbtn" data-lb="img/cert_cha.jpg" data-alt="차의과학대학교 의학전문대학원 치과학교실 외래교수 임명장(현재 재임 중)"><img src="img/cert_cha.jpg" alt="차의과학대학교 의학전문대학원 치과학교실 외래교수 임명장(개인정보 가림, 현재 재임 중)" loading="lazy" width="1152" height="1518"><span class="cap"><b>차의과학대학교 치과학교실 외래교수 임명장</b><span class="tap">눌러서 크게 보기</span></span></button>
+</div></div><div class="sub" id="videos" style="margin:0 0 54px"><div class="eb">Videos &amp; Notes</div><h2 class="st"><span class="tl">진료 영상 · 칼럼</span></h2>
+<p class="lead">유튜브·인스타그램·페이스북에 올린 원내 진료 이야기와 핵심 한 줄 요약을 한곳에 모았습니다.</p>
+<div class="vgrid">
+<article class="vcard"><div class="vtop"><span class="vbadge">유튜브 쇼츠</span></div><h3>안티에이징, 아래 앞니가 얼마나 중요할까요?</h3><p class="vsum">선정릉역 엠에스치과교정과의원 김소민 원장(치과교정과 전문의)이 나이가 들수록 틀어지기 쉬운 아래 앞니 배열과 40대 이후 재교정 관리의 중요성을 설명하는 쇼츠 영상입니다.</p><a class="vlink" href="https://www.youtube.com/shorts/q2lnlZi1HzE" target="_blank" rel="noopener">영상 보러 가기 →</a></article>
+<article class="vcard"><div class="vtop"><span class="vbadge">인스타그램 릴스</span></div><h3>40대 치과교정과 의사의 아래 앞니 교정 이야기</h3><p class="vsum">치과교정과 전문의가 직접 겪은 재교정 경험을 바탕으로, 아래 앞니의 미세한 배열 변화가 인상과 구강 관리에 미치는 영향을 짧게 짚어주는 릴스입니다.</p><a class="vlink" href="https://www.instagram.com/reel/DgXAPs4v1ZI/" target="_blank" rel="noopener">영상 보러 가기 →</a></article>
+<article class="vcard"><div class="vtop"><span class="vbadge">인스타그램 릴스</span></div><h3>교정과 전문의 원장의 1:1 직접 스케일링 과정</h3><p class="vsum">엠에스치과교정과의원에서 김소민 대표원장이 바르는 마취 후 직접 스케일링과 잇몸 상태 설명까지 1:1로 진행하는 실제 진료 과정을 담은 영상입니다.</p><a class="vlink" href="https://www.instagram.com/reel/DgfMIVtPgt1/" target="_blank" rel="noopener">영상 보러 가기 →</a></article>
+<article class="vcard"><div class="vtop"><span class="vbadge">페이스북 릴스</span></div><h3>개원 첫날, 선정릉역 1인 교정 스튜디오 인사</h3><p class="vsum">일본 도호쿠대학 교정과 수료 경력을 갖춘 김소민 원장이 선정릉역 엠에스치과교정과의원 개원 첫날을 맞아 유쾌한 일본어 인사로 1인 전담 진료 스타일을 전하는 릴스입니다.</p><a class="vlink" href="https://www.facebook.com/reel/1885413606030786" target="_blank" rel="noopener">영상 보러 가기 →</a></article>
+</div></div>
+<div class="eb">Information</div><h2 class="st" id="fee"><span class="tl">비급여 진료비 안내</span></h2>
+<p class="lead">의료법에 따라 비급여 진료 항목과 금액을 안내합니다. 개원 혜택 기간은 2027년 2월 20일까지이며, 2월 20일 이후에는 비용이 인상됩니다. 항목별로 확인하세요.</p>
+<button type="button" class="lbtn feeimg" data-lb="img/fee10_full.jpg" data-alt="엠에스 치과교정과 치과의원 비보험 진료비 안내표" data-wide="1"><img src="img/fee10_1080.png" alt="엠에스 치과교정과 치과의원 비보험 진료비 안내표 전체(교정진단·투명교정·브라켓·MTA·유지장치·충치치료)" loading="lazy" width="1080" height="579"><span class="tap">비보험 진료비 안내표 — 눌러서 크게 보기(손가락으로 확대·이동)</span></button>
+<p class="nt">※ 표의 「교정 정밀진단 200,000원」은 상담비가 아닙니다. 구두 상담(초진)은 5,000원이고, 환자분이 동의하시면 구강스캔·엑스레이·사진 촬영으로 분석·진단하는 정밀교정상담이 200,000원이며, 교정 치료를 시작하시면 이 진단비는 치료비에서 차감됩니다.</p>
+<div class="acc"><div class="ai"><button type="button" aria-expanded="false"><span>교정진단</span><span class="pm"></span></button><div class="pn"><div><div class="pi"><table class="pt w"><thead><tr><th>진료 내용</th><th>비용</th></tr></thead><tbody><tr><th>구두 상담(초진)</th><td>5,000원</td></tr><tr><th>정밀교정상담<small>환자분 동의 시 · 구강스캔 · 엑스레이 · 사진 촬영 · 분석 · 진단</small><span class="tg nb">비급여</span></th><td>200,000원</td></tr></tbody></table><p class="nt">※ 상담비는 초진 5,000원입니다. 200,000원은 동의하신 경우에만 진행하는 정밀교정상담(검사·분석·진단) 비용이며, 교정 치료를 시작하시면 진단비 200,000원은 치료비에서 차감됩니다.</p></div></div></div></div><div class="ai"><button type="button" aria-expanded="false"><span>투명교정</span><span class="pm"></span></button><div class="pn"><div><div class="pi"><p class="nt first">아래 금액은 교정장치 및 치료계획에 따른 초기 치료비이며, 정기 내원 시 월 치료비가 별도로 적용됩니다. 유지장치 비용은 별도입니다. 개원 혜택 기간은 2027년 2월 20일까지입니다. (단위: 만원)</p>
+<h4>인비절라인 <i>Invisalign</i></h4><div class="fl"><div class="fr"><b>Comprehensive</b><span>초기 400만원 · 월 5만원</span></div><div class="fr"><b>Moderate</b><span>초기 350만원 · 월 5만원</span></div><div class="fr"><b>Lite</b><span>초기 300만원 · 월 5만원</span></div><div class="fr"><b>First</b><span>초기 300만원 · 월 5만원</span></div></div><p class="nt">구개확장시스템 150만원 · MAOB 20만원/회</p>
+<h4>엔젤얼라이너 <i>Angel Aligner</i></h4><div class="fl"><div class="fr"><b>Comprehensive</b><span>초기 380만원 · 월 5만원</span></div><div class="fr"><b>Moderate</b><span>초기 320만원 · 월 5만원</span></div><div class="fr"><b>Lite</b><span>초기 280만원 · 월 5만원</span></div><div class="fr"><b>First</b><span>초기 280만원 · 월 5만원</span></div></div><h4>Invisible Tooth Positioner</h4><table class="pt"><tr><th>1회 1세트당</th><td>22만원</td></tr></table></div></div></div></div><div class="ai"><button type="button" aria-expanded="false"><span>브라켓 교정</span><span class="pm"></span></button><div class="pn"><div><div class="pi"><p class="nt first">고정식 브라켓 장치를 이용한 교정치료 비용입니다. (단위: 만원)</p><div class="fl"><div class="fr"><b>발치 교정</b><span>초기 300만원 부터 · 월 7만원</span></div><div class="fr"><b>비발치 교정</b><span>초기 280만원 부터 · 월 7만원</span></div><div class="fr"><b>부분교정</b><span>상담 후 안내</span></div><div class="fr"><b>Mini-Screw (미니스크류)</b><span>필요 시 개당 20만원</span></div></div><p class="nt">초기 치료비와 월 치료비의 적용 범위 및 치료 기간은 정밀진단 후 개인별 치료계획에 따라 안내합니다.</p><p class="nt">Face Mask, 구개 확장장치 등 1차 교정에 필요한 장치는 개별 상담 후 안내드립니다.</p></div></div></div></div><div class="ai"><button type="button" aria-expanded="false"><span>MTA 교정</span><span class="pm"></span></button><div class="pn"><div><div class="pi"><p class="nt first">부분적인 치아 배열 개선을 위해 MTA 장치를 사용하는 치료입니다. (단위: 만원)</p><table class="pt"><thead><tr><th>치료 범위</th><th>총 치료비</th></tr></thead><tbody><tr><th>편악<small>위 또는 아래 한쪽</small></th><td>90만원</td></tr><tr><th>양악<small>위·아래 전체</small></th><td>160만원</td></tr><tr><th>월 치료비</th><td>5만원</td></tr></tbody></table><p class="nt">MTA 교정은 적용 가능한 치아 이동 범위가 제한적일 수 있으며, 구강 상태와 교합 평가 후 치료 가능 여부를 결정합니다.</p></div></div></div></div><div class="ai"><button type="button" aria-expanded="false"><span>유지장치</span><span class="pm"></span></button><div class="pn"><div><div class="pi"><div class="rg"><figure><img src="img/r1.jpg" alt="가철성 유지장치 그림 — 흰 치아 모형 위에 분홍색 잇몸 부분과 금속 철사가 얹힌 장치" loading="lazy"><figcaption><b>가철성 유지장치</b></figcaption></figure><figure><img src="img/r2.jpg" alt="투명 유지장치 그림 — 치아 전체를 감싸는 투명한 틀" loading="lazy"><figcaption><b>투명 유지장치</b>ITP<br>비베라<br>엔젤</figcaption></figure><figure><img src="img/r3.jpg" alt="부착식 리테이너 그림 — 아랫니 안쪽에 가는 철사를 붙인 모습" loading="lazy"><figcaption><b>부착식 유지장치</b>부착식 리테이너</figcaption></figure></div><div class="fl"><div class="fr"><b>부착식 리테이너 <i>Fixed</i></b><span>1년 이후 재제작 편악 12만원<br>수리 치아 개당 2만원</span></div><div class="fr"><b>가철성 유지장치</b><span>20만원</span></div><div class="fr"><b>ITP 투명유지장치</b><span>편악 2개 15만원<br>양악 2개 30만원</span></div><div class="fr"><b>인비절라인 비베라</b><span>1개 : 편악 18만원 · 양악 28만원<br>3개 : 편악 35만원 · 양악 50만원</span></div><div class="fr"><b>엔젤얼라이너 유지장치</b><span>3개 : 편악 25만원 · 양악 35만원<br>엔젤얼라이너 치료 후 3개 :<br>편악 20만원 · 양악 30만원</span></div></div></div></div></div></div><div class="ai"><button type="button" aria-expanded="false"><span>충치치료</span><span class="pm"></span></button><div class="pn"><div><div class="pi"><table class="pt"><thead><tr><th>치료</th><th>1면</th><th>2면</th><th>3면</th></tr></thead><tbody><tr><th>광중합형 레진</th><td>7만원</td><td>8만원</td><td>9만원</td></tr><tr><th>광중합형 GI <i>불소방출</i></th><td>3만원</td><td>4만원</td><td>5만원</td></tr></tbody></table></div></div></div></div></div>
+<p class="feenote">표의 금액은 현재 기준이며, 이후 변경될 수 있습니다.</p>
+
+<div class="sub" id="visit"><div class="eb">Visit</div><h2 class="st"><span class="tl">오시는 길</span></h2>
+<div class="door"><img src="img/sign2.jpg" alt="건물 외벽 유리창에 붙은 MS 교정치과, MS 치과 교정과 의원 간판"><div><b>선릉로107길 7</b>2층 201호 · 유리창 간판을 보고 오세요</div></div>
+<dl class="dl"><div><dt>주소</dt><dd>서울특별시 강남구 선릉로107길 7, 2층 201호 (역삼동)</dd></div><div><dt>진료</dt><dd>평일 10:00~19:00<br>토요일 14:30~19:00<br>일요일 예약 불가<br>마지막 예약 18:30</dd></div><div><dt>전화</dt><dd><a href="tel:01058627528">010-5862-7528</a></dd></div><div><dt>주차</dt><dd>건물 내 주차 불가 · 도보 8분 강남치매안심센터 공영주차장 등 인근 공영주차장 이용 (선정릉역 4번 출구 도보 2분)</dd></div></dl>
+<p class="nt hrs" style="margin:16px 2px 0">정규 진료시간(평일·토요일) 외 야간이나 일요일 교정 상담이 필요하신 경우, 카카오톡 채널로 사전 문의 주시면 일정 조율 후 별도 예약으로 진행해 드립니다.</p>
+<div class="btns"><a class="btn p" href="https://m.booking.naver.com/booking/16/bizes/1783010" target="_blank" rel="noopener">네이버 예약하기</a><a class="btn g" href="https://m.place.naver.com/hospital/2055760953/home" target="_blank" rel="noopener">길찾기</a></div><div id="channels" style="margin-top:28px"><div class="eb">Channels</div><h3 style="font-family:'Noto Serif KR',serif;font-size:22px;margin-bottom:6px">공식 채널 바로가기</h3><p class="nt">예약·사전 문의부터 원내 소식까지 모든 공식 채널이 연결되어 있습니다.</p><div class="chgrid">
+<a class="chbtn" href="https://m.booking.naver.com/booking/16/bizes/1783010" target="_blank" rel="noopener"><span>네이버 예약</span><small>바로가기 ↗</small></a>
+<a class="chbtn" href="https://pf.kakao.com/_iqxgFX" target="_blank" rel="noopener"><span>카카오톡 채널</span><small>사전문의 ↗</small></a>
+<a class="chbtn" href="https://www.instagram.com/ms.ortho/" target="_blank" rel="noopener"><span>인스타그램</span><small>@ms.ortho ↗</small></a>
+<a class="chbtn" href="https://www.youtube.com/@김원장-f5w" target="_blank" rel="noopener"><span>유튜브</span><small>교정과 김원장 ↗</small></a>
+<a class="chbtn" href="https://www.facebook.com/profile.php?id=61596475719836" target="_blank" rel="noopener"><span>페이스북</span><small>바로가기 ↗</small></a>
+<a class="chbtn" href="https://www.daangn.com/kr/local-profile/rhphci3wgk68/" target="_blank" rel="noopener"><span>당근마켓</span><small>비즈프로필 ↗</small></a>
+</div></div></div>
+
+<div class="sub" id="faq"><div class="eb">FAQ</div><h2 class="st"><span class="tl">자주 묻는 질문</span></h2><div class="acc"><div class="ai"><button type="button" aria-expanded="false"><span>예약은 어떻게 하나요?</span><span class="pm"></span></button><div class="pn"><div><div class="pi"><p class="nt">네이버 예약에서 시간을 고르시거나, 전화, 문자, 카카오톡 채팅을 통해 문의해 주세요. 방문 시간을 함께 맞춰 드립니다.</p></div></div></div></div><div class="ai"><button type="button" aria-expanded="false"><span>교정 진단에서는 어떤 검사를 하나요?</span><span class="pm"></span></button><div class="pn"><div><div class="pi"><p class="nt">구강검진과 파노라마 촬영, 구강 3D 스캔 등으로 진단 자료를 모아 분석합니다. 필요한 검사는 구강 상태에 따라 달라질 수 있습니다.</p></div></div></div></div><div class="ai"><button type="button" aria-expanded="false"><span>치료 기간과 비용은 어떻게 정해지나요?</span><span class="pm"></span></button><div class="pn"><div><div class="pi"><p class="nt">정밀진단 후 개인별 치료계획에 따라 안내합니다. 비급여 진료비는 이 페이지의 「비급여 진료비 안내」에서 확인하실 수 있습니다.</p></div></div></div></div><div class="ai"><button type="button" aria-expanded="false"><span>MTA 교정은 누구나 가능한가요?</span><span class="pm"></span></button><div class="pn"><div><div class="pi"><p class="nt">치아 이동 범위가 제한적일 수 있어, 구강 상태와 교합 평가 후 치료 가능 여부를 결정합니다.</p></div></div></div></div><div class="ai"><button type="button" aria-expanded="false"><span>비급여 진료비는 어디에서 확인하나요?</span><span class="pm"></span></button><div class="pn"><div><div class="pi"><p class="nt">이 페이지에서 확인하실 수 있고, 내원하셔서 문의하셔도 됩니다. 연령·구강 상태에 따라 실제 안내 금액은 달라질 수 있습니다.</p></div></div></div></div><div class="ai"><button type="button" aria-expanded="false"><span>평일 야간이나 일요일에도 교정 상담이 가능한가요?</span><span class="pm"></span></button><div class="pn"><div><div class="pi"><p class="nt">정규 진료시간(평일 10:00~19:00, 토 14:30~19:00) 외 평일 야간이나 일요일 교정 상담이 필요하신 직장인분들은 카카오톡 채널로 사전 문의 주시면 일정을 조율해 별도 예약으로 진행해 드립니다.</p></div></div></div></div><div class="ai"><button type="button" aria-expanded="false"><span>상담실장이 상담하나요, 원장님이 직접 상담하나요?</span><span class="pm"></span></button><div class="pn"><div><div class="pi"><p class="nt">엠에스치과교정과의원은 상담실장 없이 치과교정과 전문의 김소민 대표원장이 첫 상담부터 정밀진단, 치료 마무리까지 1:1로 직접 진행합니다.</p></div></div></div></div><div class="ai"><button type="button" aria-expanded="false"><span>주차는 어디에 할 수 있나요?</span><span class="pm"></span></button><div class="pn"><div><div class="pi"><p class="nt">건물 내 별도 주차장은 없으며, 도보 8분 거리의 강남치매안심센터 공영주차장 등 인근 공영주차장을 이용하실 수 있습니다. 대중교통 이용 시 선정릉역 4번 출구에서 도보 2분 거리입니다.</p></div></div></div></div><div class="ai"><button type="button" aria-expanded="false"><span>인비절라인과 엔젤얼라이너의 차이는 무엇인가요?</span><span class="pm"></span></button><div class="pn"><div><div class="pi"><p class="nt">두 장치 모두 투명교정 장치이며, 3D 구강스캔 및 정밀진단 후 치아 이동량·구강 상태·예산에 맞춰 가장 적합한 장치를 원장님이 직접 비교 설명해 드립니다.</p></div></div></div></div></div></div>
+<div class="sub" id="review" style="margin:54px 0 0"><div class="eb">Review</div><h2 class="st"><span class="tl">네이버 리뷰 작성 안내</span></h2><p class="lead">진료 후 소중한 후기를 남겨주세요. 아래 QR을 카메라로 비추면 바로 쓸 수 있어요.</p><div class="rv2"><figure class="rvq"><img src="img/review_qr.png" alt="네이버 리뷰 작성 QR 코드" width="320" height="320" loading="lazy"><figcaption>카메라로 QR을 비춰주세요</figcaption></figure><div class="rvs"><div class="rvb on"><b class="rvt">1. 네이버 예약으로 오신 분</b><span class="rvn">영수증 없어도 가능</span><ol><li>QR 스캔 후 ‘리뷰 쓰기’ 누르기</li><li>‘예약 내역’ 선택하기<small>(또는 네이버 앱 알림의 ‘리뷰 쓰기’ 누르기)</small></li><li>간단한 후기 작성 후 등록</li></ol></div><div class="rvb"><b class="rvt">2. 일반 방문 · 현장 결제하신 분</b><ol><li>QR 스캔 후 ‘리뷰 쓰기’ 누르기</li><li>종이 영수증 찍기 또는 카드 내역 선택<small>(종이 영수증이 없어도 네이버페이 카드 연동으로 가능해요)</small></li><li>간단한 후기 작성 후 등록</li></ol></div><p class="rvf">※ 네이버 로그인 후, 본인 결제·본인 휴대폰으로만 작성하실 수 있습니다</p></div></div></div>
+</section>
+
+<footer><div class="lg">엠에스 치과교정과 치과의원</div>
+상호 엠에스 치과교정과 치과의원 · 대표 김소민<br>서울특별시 강남구 선릉로107길 7, 2층 201호 (역삼동)<br>전화 010-5862-7528
+<div class="disc">치료 방법과 기간, 결과는 구강 상태와 개인에 따라 다를 수 있으며, 정확한 내용은 진단 후 상담을 통해 안내합니다.</div></footer>
+</div>
+<div class="bar"><div class="in"><a class="btn bk" href="https://m.booking.naver.com/booking/16/bizes/1783010" target="_blank" rel="noopener">네이버 예약하기</a><a class="btn ms" href="sms:01058627528">상담 문의</a><a class="btn tl2" href="tel:01058627528">전화</a></div></div>
+<script>
+(function(){
+document.documentElement.classList.add('js');
+var $=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+var slides=$('.slide'),total=slides.length,pg=$('.hud .pg')[0],prog=$('.prog')[0];
+var pad=function(n){return (n<10?'0':'')+n};
+if(!rm){$('h2.st .tl').forEach(function(t){var kids=[].slice.call(t.childNodes),out=document.createDocumentFragment(),i=0;kids.forEach(function(n){var isEm=n.nodeType===1,txt=n.textContent,wrap=isEm?document.createElement('em'):out;if(isEm)out.appendChild(wrap);txt.split(' ').forEach(function(w,wi,arr){var s=document.createElement('span');s.className='wd';w.split('').forEach(function(c){var k=document.createElement('span');k.className='ch';k.style.setProperty('--i',i++);k.textContent=c;s.appendChild(k)});(isEm?wrap:out).appendChild(s);if(wi<arr.length-1)(isEm?wrap:out).appendChild(document.createTextNode(' '))})});t.textContent='';t.appendChild(out)})}
+var show=function(e){e.target.classList.add('in')};
+var sio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)show(e)})},{threshold:.35});
+var iio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)show(e)})},{threshold:.02});
+slides.forEach(function(s){(s.classList.contains('info')?iio:sio).observe(s)});
+var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;cio.unobserve(e.target);var el=e.target,n=+el.getAttribute('data-n'),p=+el.getAttribute('data-p'),t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/950);el.textContent=String(Math.round(n*(1-Math.pow(1-k,3)))).padStart(p,'0');if(k<1)requestAnimationFrame(f)})(t0)})},{threshold:.5});
+if(!rm){$('.fs .n,.idx b').forEach(function(e){var raw=e.textContent.trim(),n=parseInt(raw,10);if(isNaN(n))return;e.setAttribute('data-n',n);e.setAttribute('data-p',raw.length);e.textContent=String(0).padStart(raw.length,'0');cio.observe(e)})}
+var pio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var el=e.target;el.style.animationDelay=(+el.getAttribute('data-d'))+'ms';el.classList.add('in2');pio.unobserve(el)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+if(!rm){['.door','.info .acc>.ai'].forEach(function(g){$(g).forEach(function(e,i){e.classList.add('pp');e.setAttribute('data-d',(i%4)*100);pio.observe(e)})})}
+$('.ai button').forEach(function(b){b.addEventListener('click',function(){var a=b.parentNode;a.classList.toggle('open');b.setAttribute('aria-expanded',a.classList.contains('open'))})});
+function upd(){
+  var y=window.scrollY,H=document.documentElement.scrollHeight-innerHeight;
+  prog.style.transform='scaleX('+(H>0?y/H:0)+')';
+  if(rm)return;
+  $('.pc img').forEach(function(im){var q=im.parentNode.getBoundingClientRect(),c=(q.top+q.height/2-innerHeight/2)/innerHeight;im.style.translate='0 '+(Math.max(-1,Math.min(1,c))*-34)+'px'});
+}
+window.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();
+$('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:rm?'auto':'smooth'})}})});
+if(location.search.indexOf('open=all')>-1){$('.ai').forEach(function(a){a.classList.add('open')});$('.slide').forEach(function(s){s.classList.add('in')})}
+else{var f=$('#fee .ai')[0];if(f)f.classList.add('open')}
+})();
+</script><div id="lb" role="dialog" aria-modal="true" aria-label="확대 보기"><div class="scr"><img id="lbi" alt=""></div><button id="lbx" type="button">닫기 ✕</button><div id="lbh">손가락으로 확대하거나 옮겨서 볼 수 있어요</div></div>
+<script>
+(function(){var lb=document.getElementById('lb'),im=document.getElementById('lbi'),px=document.getElementById('lbx'),sc=lb.querySelector('.scr');
+function open(b){im.src=b.getAttribute('data-lb');im.alt=b.getAttribute('data-alt')||'';lb.classList.toggle('wide',b.getAttribute('data-wide')==='1');lb.classList.add('on');document.documentElement.style.overflow='hidden';sc.scrollTop=0;sc.scrollLeft=0;px.focus()}
+function close(){lb.classList.remove('on');document.documentElement.style.overflow='';im.removeAttribute('src')}
+Array.prototype.forEach.call(document.querySelectorAll('.lbtn'),function(b){b.addEventListener('click',function(){open(b)})});
+px.addEventListener('click',close);sc.addEventListener('click',function(e){if(e.target===sc)close()});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('on'))close()});})();
+</script></body></html>
+
+
+
+
+
+
+
+
+
