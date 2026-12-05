@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>엠에스 치과교정과 치과의원 | 선정릉 · 역삼 투명교정 · 교정 상담</title>
-<meta name="description" content="선정릉·역삼 치과교정과 엠에스 치과교정과 치과의원. 투명교정·브라켓 교정 상담, 비급여 진료비 안내, 오시는 길.">
+<meta name="description" content="선정릉·역삼 치과교정과 엠에스 치과교정과 치과의원. 점심시간 휴진 없이 진료해 직장인도 점심시간 교정 상담·치료가 가능합니다. 투명교정·브라켓 교정, 비급여 진료비 안내, 오시는 길.">
 <meta name="naver-site-verification" content="f24fb0e65e538794c6eeecdab198f84b2a44f5b6" />
 <meta name="theme-color" content="#fbfbf8">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -177,6 +177,17 @@ footer .disc{margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,
 .vcard p.vsum{font-size:14.5px;line-height:1.7;color:var(--sub);flex:1}
 .vcard a.vlink{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:42px;border-radius:11px;background:#f4f7f4;border:1px solid var(--line);color:var(--deep);font-size:14px;font-weight:700;text-decoration:none}
 .vcard a.vlink:hover{background:var(--deep);color:#fff;border-color:var(--deep)}
+/* 영상 목록 확장: 6개까지는 그대로, 7개부터는 '더보기'로 접기 */
+.vgrid.vafter>.vcard:nth-child(n+7){display:none}
+.vgrid.vafter.vopen>.vcard:nth-child(n+7){display:flex}
+.vmore{display:none;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:18px;padding:0 16px;min-height:50px;border:1px solid var(--line);border-radius:13px;background:#fff;color:var(--deep);font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;transition:background .2s,border-color .2s}
+.vmore:hover{border-color:var(--ac);background:var(--soft)}
+.vmore.show{display:flex}
+/* 점심시간 진료 안내 */
+.lunchbox{margin-top:16px;padding:15px 18px;border-radius:14px;background:var(--soft);border:1px solid #cfe3d8}
+.lunchbox b{display:block;font-family:'Noto Serif KR',serif;font-size:16.5px;font-weight:600;line-height:1.5;color:var(--deep);letter-spacing:-.01em}
+.lunchbox span{display:block;margin-top:5px;font-size:14.5px;line-height:1.7;color:var(--sub)}
+.dl dd .lunch{display:inline-block;margin-top:9px;padding:5px 11px;border-radius:8px;background:var(--soft);color:var(--deep);font-size:14px;font-weight:700;line-height:1.5}
 .chgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
 @media(min-width:760px){.chgrid{grid-template-columns:repeat(3,1fr)}}
 .chbtn{display:flex;align-items:center;justify-content:space-between;padding:13px 14px;border-radius:13px;background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:14.5px;font-weight:600;transition:border-color .2s,background .2s}
@@ -226,7 +237,7 @@ footer .disc{margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,
     {
       "@type": "FAQPage",
       "mainEntity": [
-        {"@type": "Question", "name": "평일 야간이나 일요일에도 교정 상담이 가능한가요?", "acceptedAnswer": {"@type": "Answer", "text": "매주 목요일은 진료를 밤 9시(21:00)까지 이어가며, 야간 교정상담은 마지막 예약 20:30(밤 8시 30분)까지 예약할 수 있습니다. 토요일은 오후 2시 30분~7시(14:30~19:00) 주말 오후 교정 진료를 합니다. 월·화·수·금은 10:00~19:00(마지막 예약 18:30)이며, 그 외 야간이나 일요일 교정 상담이 필요하시면 카카오톡 채널로 사전 문의 주시면 일정을 조율해 별도 예약으로 진행합니다. 1시간에 최대 2명만 예약을 받는 대기 없는 예약제로, 치과교정과 전문의가 매번 직접 1:1로 진료합니다."}},
+        {"@type": "Question", "name": "평일 점심시간·야간이나 일요일에도 교정 상담이 가능한가요?", "acceptedAnswer": {"@type": "Answer", "text": "점심시간에는 별도 휴진 없이 진료하므로, 직장인은 점심시간을 이용해 교정 상담과 치료를 받고 바로 복귀하실 수 있습니다. 매주 목요일은 진료를 밤 9시(21:00)까지 이어가며, 야간 교정상담은 마지막 예약 20:30(밤 8시 30분)까지 예약할 수 있습니다. 토요일은 오후 2시 30분~7시(14:30~19:00) 주말 오후 교정 진료를 합니다. 월·화·수·금은 10:00~19:00(마지막 예약 18:30)이며, 그 외 야간이나 일요일 교정 상담이 필요하시면 카카오톡 채널로 사전 문의 주시면 일정을 조율해 별도 예약으로 진행합니다. 1시간에 최대 2명만 예약을 받는 대기 없는 예약제로, 치과교정과 전문의가 매번 직접 1:1로 진료합니다."}},
         {"@type": "Question", "name": "상담실장이 상담하나요, 원장님이 직접 상담하나요?", "acceptedAnswer": {"@type": "Answer", "text": "치과교정과 전문의 김소민 대표원장이 첫 상담부터 정밀진단, 치료 마무리까지 1:1로 직접 진행합니다."}},
         {"@type": "Question", "name": "주차는 어디에 할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "건물 내 별도 주차장은 없으며 도보 8분 거리 강남치매안심센터 공영주차장 등 인근 공영주차장을 이용하실 수 있습니다. 선정릉역 4번 출구에서 도보 2분 거리입니다."}},
         {"@type": "Question", "name": "인비절라인과 엔젤얼라이너의 차이는 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "두 장치 모두 투명교정 장치이며, 3D 구강스캔 및 정밀진단 후 치아 이동 범위와 구강 상태에 맞춰 원장님이 직접 비교 안내해 드립니다."}}
@@ -239,7 +250,7 @@ footer .disc{margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,
 <div class="prog"></div>
 <div class="hud"><div class="lg">엠에스 <small>치과교정과 치과의원</small></div><nav class="navchips" aria-label="주요 메뉴"><a href="#intro">원장·소개</a><a href="#care">진료안내</a><a href="#videos">영상·칼럼</a><a href="#fee">진료비</a><a href="#faq">FAQ</a><a href="#visit">오시는길·채널</a></nav></div>
 <div class="page">
-<section class="slide in" data-n="1" id="intro"><div class="sin"><div class="tx"><div class="kick">선정릉 · 역삼 치과교정과</div><h2 class="st"><span class="tl">엠에스</span><span class="tl"><em>치과교정과</em> 치과의원</span></h2><div class="vline"></div><p class="en">Orthodontics · Seonjeongneung</p><p class="ko">구강 상태를 살피고 진단 자료를 모은 뒤,<br>개인별 치료계획을 설명해 드립니다.</p><p class="kw">Clear aligner · Bracket · MTA · Retainer</p><div class="doc"><b>원장 소개</b><ul><li>보건복지부 인증 치과교정과 전문의</li><li>서울대학교 치과대학 졸업</li><li>일본 도호쿠대학(Tohoku University) 치과교정과 레지던트 수료</li><li>차의과학대학교 의학전문대학원 치과학교실 외래교수 (현재 재임 중)</li></ul></div><div class="emp"><b class="t">직장인을 위한 대기 없는 1:1 교정 예약제</b><ul><li><strong>점심시간 · 퇴근 후 맞춤 진료</strong>바쁜 직장인도 점심시간이나 퇴근 후 시간을 활용해 무리 없이 교정 치료를 이어가고 마무리할 수 있습니다.</li><li><strong>목요일 밤 8시 30분까지 야간 교정상담 · 주말 오후 교정</strong>매주 목요일 밤 8시 30분까지 예약제 야간 교정상담을 운영하며, 토요일 오후 2시 30분~7시 주말 오후 교정 진료와 사전 예약 시 일요일 일정 조율도 가능합니다.</li><li><strong>대기 없는 1시간 최대 2명 예약제</strong>동시간대 겹치지 않는 예약제로 대기 시간을 줄이고, 교정과 전문의가 매번 직접 꼼꼼하게 진료합니다.</li></ul></div></div><div class="vis"><div class="pc"><img src="img/room.jpg" alt="엠에스 치과교정과 치과의원 진료실"></div></div></div></section>
+<section class="slide in" data-n="1" id="intro"><div class="sin"><div class="tx"><div class="kick">선정릉 · 역삼 치과교정과</div><h2 class="st"><span class="tl">엠에스</span><span class="tl"><em>치과교정과</em> 치과의원</span></h2><div class="vline"></div><p class="en">Orthodontics · Seonjeongneung</p><p class="ko">구강 상태를 살피고 진단 자료를 모은 뒤,<br>개인별 치료계획을 설명해 드립니다.</p><p class="kw">Clear aligner · Bracket · MTA · Retainer</p><div class="doc"><b>원장 소개</b><ul><li>보건복지부 인증 치과교정과 전문의</li><li>서울대학교 치과대학 졸업</li><li>일본 도호쿠대학(Tohoku University) 치과교정과 레지던트 수료</li><li>차의과학대학교 의학전문대학원 치과학교실 외래교수 (현재 재임 중)</li></ul></div><div class="emp"><b class="t">직장인을 위한 대기 없는 1:1 교정 예약제</b><ul><li><strong>점심시간 휴진 없이 · 퇴근 후 맞춤 진료</strong>별도 점심시간 휴진 없이 진료하며, 바쁜 직장인도 점심시간이나 퇴근 후 시간을 활용해 무리 없이 교정 상담과 치료를 이어가고 마무리할 수 있습니다.</li><li><strong>목요일 밤 8시 30분까지 야간 교정상담 · 주말 오후 교정</strong>매주 목요일 밤 8시 30분까지 예약제 야간 교정상담을 운영하며, 토요일 오후 2시 30분~7시 주말 오후 교정 진료와 사전 예약 시 일요일 일정 조율도 가능합니다.</li><li><strong>대기 없는 1시간 최대 2명 예약제</strong>동시간대 겹치지 않는 예약제로 대기 시간을 줄이고, 교정과 전문의가 매번 직접 꼼꼼하게 진료합니다.</li></ul></div></div><div class="vis"><div class="pc"><img src="img/room.jpg" alt="엠에스 치과교정과 치과의원 진료실"></div></div></div></section>
 <section class="slide info" data-n="1b" id="cert-sec" style="display:block;min-height:0;padding-top:44px;padding-bottom:54px"><div class="sub" id="cert" style="margin:0"><div class="eb">Credentials</div><h2 class="st"><span class="tl">자격 · 학력</span></h2>
 <p class="nt">증서 사진을 누르면 크게 볼 수 있어요. 이름, 생년월일, 번호 등 개인정보는 가렸습니다.</p>
 <div class="cert">
@@ -260,11 +271,14 @@ footer .disc{margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,
 
 <section class="slide info" data-n="10" id="info" style="display:block;min-height:0"><div class="sub" id="videos" style="margin:0 0 54px"><div class="eb">Videos &amp; Notes</div><h2 class="st"><span class="tl">진료 영상 · 칼럼</span></h2>
 <p class="lead">유튜브·인스타그램·페이스북에 올린 원내 진료 이야기와 핵심 한 줄 요약을 한곳에 모았습니다.</p>
-<div class="vgrid">
-<article class="vcard"><div class="vtop"><span class="vbadge">유튜브 쇼츠</span></div><h3>안티에이징, 아래 앞니가 얼마나 중요할까요?</h3><p class="vsum">선정릉역 엠에스치과교정과의원 김소민 원장(치과교정과 전문의)이 나이가 들수록 틀어지기 쉬운 아래 앞니 배열과 40대 이후 재교정 관리의 중요성을 설명하는 쇼츠 영상입니다.</p><a class="vlink" href="https://www.youtube.com/shorts/q2lnlZi1HzE" target="_blank" rel="noopener">영상 보러 가기 →</a></article>
-<article class="vcard"><div class="vtop"><span class="vbadge">인스타그램 릴스</span></div><h3>40대 치과교정과 의사의 아래 앞니 교정 이야기</h3><p class="vsum">치과교정과 전문의가 직접 겪은 재교정 경험을 바탕으로, 아래 앞니의 미세한 배열 변화가 인상과 구강 관리에 미치는 영향을 짧게 짚어주는 릴스입니다.</p><a class="vlink" href="https://www.instagram.com/reel/DgXAPs4v1ZI/" target="_blank" rel="noopener">영상 보러 가기 →</a></article>
+<div class="vgrid" id="vgrid">
+<!-- VIDEOS_START -->
 <article class="vcard"><div class="vtop"><span class="vbadge">인스타그램 릴스</span></div><h3>교정과 전문의 원장의 1:1 직접 스케일링 과정</h3><p class="vsum">엠에스치과교정과의원에서 김소민 대표원장이 바르는 마취 후 직접 스케일링과 잇몸 상태 설명까지 1:1로 진행하는 실제 진료 과정을 담은 영상입니다.</p><a class="vlink" href="https://www.instagram.com/reel/DgfMIVtPgt1/" target="_blank" rel="noopener">영상 보러 가기 →</a></article>
 <article class="vcard"><div class="vtop"><span class="vbadge">페이스북 릴스</span></div><h3>개원 첫날, 선정릉역 1인 교정 스튜디오 인사</h3><p class="vsum">일본 도호쿠대학 교정과 수료 경력을 갖춘 김소민 원장이 선정릉역 엠에스치과교정과의원 개원 첫날을 맞아 유쾌한 일본어 인사로 1인 전담 진료 스타일을 전하는 릴스입니다.</p><a class="vlink" href="https://www.facebook.com/reel/1885413606030786" target="_blank" rel="noopener">영상 보러 가기 →</a></article>
+<article class="vcard"><div class="vtop"><span class="vbadge">인스타그램 릴스</span></div><h3>40대 치과교정과 의사의 아래 앞니 교정 이야기</h3><p class="vsum">치과교정과 전문의가 직접 겪은 재교정 경험을 바탕으로, 아래 앞니의 미세한 배열 변화가 인상과 구강 관리에 미치는 영향을 짧게 짚어주는 릴스입니다.</p><a class="vlink" href="https://www.instagram.com/reel/DgXAPs4v1ZI/" target="_blank" rel="noopener">영상 보러 가기 →</a></article>
+<article class="vcard"><div class="vtop"><span class="vbadge">유튜브 쇼츠</span></div><h3>안티에이징, 아래 앞니가 얼마나 중요할까요?</h3><p class="vsum">교정과 원장이 말하는 진짜 안티에이징은 아래 앞니에서 시작됩니다.</p><a class="vlink" href="https://www.youtube.com/shorts/q2lnlZi1HzE" target="_blank" rel="noopener">영상 보러 가기 →</a></article>
+<!-- VIDEOS_END -->
+<button type="button" class="vmore" id="vmore" aria-controls="vgrid" aria-expanded="false">영상·칼럼 더보기 ↓</button>
 </div></div>
 <div class="eb">Information</div><h2 class="st" id="fee"><span class="tl">비급여 진료비 안내</span></h2>
 <p class="lead">의료법에 따라 비급여 진료 항목과 금액을 안내합니다. 개원 혜택 기간은 2027년 2월 20일까지이며, 2월 20일 이후에는 비용이 인상됩니다. 항목별로 확인하세요.</p>
@@ -277,8 +291,9 @@ footer .disc{margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,
 
 <div class="sub" id="visit"><div class="eb">Visit</div><h2 class="st"><span class="tl">오시는 길</span></h2>
 <div class="door"><img src="img/sign2.jpg" alt="건물 외벽 유리창에 붙은 MS 교정치과, MS 치과 교정과 의원 간판"><div><b>선릉로107길 7</b>2층 201호 · 유리창 간판을 보고 오세요</div></div>
-<dl class="dl"><div><dt>주소</dt><dd>서울특별시 강남구 선릉로107길 7, 2층 201호 (역삼동)</dd></div><div><dt>진료</dt><dd>월·화·수·금 10:00~19:00 (마지막 예약 18:30)<br>목요일 10:00~21:00 (야간 교정상담 마지막 예약 20:30)<br>토요일 14:30~19:00 (주말 오후 교정)<br>일요일 휴진 (사전 문의 시 조율)</dd></div><div><dt>전화</dt><dd><a href="tel:01058627528">010-5862-7528</a></dd></div><div><dt>주차</dt><dd>건물 내 주차 불가 · 도보 8분 강남치매안심센터 공영주차장 등 인근 공영주차장 이용 (선정릉역 4번 출구 도보 2분)</dd></div></dl>
-<p class="nt hrs" style="margin:16px 2px 0">목요일 야간(마지막 예약 20:30) 및 토요일 오후(14:30~19:00) 외에 추가 야간·일요일 교정 상담이 필요하신 경우, 카카오톡 채널로 사전 문의 주시면 일정 조율 후 별도 예약으로 진행해 드립니다. 모든 예약은 1시간에 최대 2명, 대기 없는 예약제로 진행합니다.</p>
+<div class="lunchbox"><b>점심시간에도 휴진 없이 진료합니다</b><span>별도 점심시간 휴진 없이 진료합니다. 바쁜 직장인은 점심시간을 이용해 교정 상담과 치료를 받고 바로 회사로 복귀하실 수 있습니다. 점심시간 방문은 미리 예약해 주시면 대기 없이 진행됩니다.</span></div>
+<dl class="dl"><div><dt>주소</dt><dd>서울특별시 강남구 선릉로107길 7, 2층 201호 (역삼동)</dd></div><div><dt>진료</dt><dd>월·화·수·금 10:00~19:00 (마지막 예약 18:30)<br>목요일 10:00~21:00 (야간 교정상담 마지막 예약 20:30)<br>토요일 14:30~19:00 (주말 오후 교정)<br>일요일 휴진 (사전 문의 시 조율)<br><span class="lunch">점심시간 휴진 없이 진료 — 직장인 점심시간 교정 상담·치료 가능</span></dd></div><div><dt>전화</dt><dd><a href="tel:01058627528">010-5862-7528</a></dd></div><div><dt>주차</dt><dd>건물 내 주차 불가 · 도보 8분 강남치매안심센터 공영주차장 등 인근 공영주차장 이용 (선정릉역 4번 출구 도보 2분)</dd></div></dl>
+<p class="nt hrs" style="margin:16px 2px 0"><b>점심시간에는 별도 휴진 없이 진료합니다.</b> 바쁜 직장인은 점심시간을 이용해 교정 상담과 치료를 받고 바로 복귀하실 수 있으며, 점심시간 방문은 미리 예약해 주시면 대기 없이 진행됩니다. 목요일 야간(마지막 예약 20:30) 및 토요일 오후(14:30~19:00) 외에 추가 야간·일요일 교정 상담이 필요하신 경우, 카카오톡 채널로 사전 문의 주시면 일정 조율 후 별도 예약으로 진행해 드립니다. 모든 예약은 1시간에 최대 2명, 대기 없는 예약제로 진행합니다.</p>
 <div class="btns"><a class="btn p" href="https://m.booking.naver.com/booking/16/bizes/1783010" target="_blank" rel="noopener">네이버 예약하기</a><a class="btn g" href="https://m.place.naver.com/hospital/2055760953/home" target="_blank" rel="noopener">길찾기</a></div><div id="channels" style="margin-top:28px"><div class="eb">Channels</div><h3 style="font-family:'Noto Serif KR',serif;font-size:22px;margin-bottom:6px">공식 채널 바로가기</h3><p class="nt">예약·사전 문의부터 원내 소식까지 모든 공식 채널이 연결되어 있습니다.</p><div class="chgrid">
 <a class="chbtn" href="https://m.booking.naver.com/booking/16/bizes/1783010" target="_blank" rel="noopener"><span>네이버 예약</span><small>바로가기 ↗</small></a>
 <a class="chbtn" href="https://pf.kakao.com/_iqxgFX" target="_blank" rel="noopener"><span>카카오톡 채널</span><small>사전문의 ↗</small></a>
@@ -289,7 +304,7 @@ footer .disc{margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,
 <a class="chbtn" href="https://www.daangn.com/kr/local-profile/rhphci3wgk68/" target="_blank" rel="noopener"><span>당근마켓</span><small>비즈프로필 ↗</small></a>
 </div></div></div>
 
-<div class="sub" id="faq"><div class="eb">FAQ</div><h2 class="st"><span class="tl">자주 묻는 질문</span></h2><div class="acc"><div class="ai"><button type="button" aria-expanded="false"><span>예약은 어떻게 하나요?</span><span class="pm"></span></button><div class="pn"><div><div class="pi"><p class="nt">네이버 예약에서 시간을 고르시거나, 전화, 문자, 카카오톡 채팅을 통해 문의해 주세요. 방문 시간을 함께 맞춰 드립니다.</p></div></div></div></div><div class="ai"><button type="button" aria-expanded="false"><span>교정 진단에서는 어떤 검사를 하나요?</span><span class="pm"></span></button><div class="pn"><div><div class="pi"><p class="nt">구강검진과 파노라마 촬영, 구강 3D 스캔 등으로 진단 자료를 모아 분석합니다. 필요한 검사는 구강 상태에 따라 달라질 수 있습니다.</p></div></div></div></div><div class="ai"><button type="button" aria-expanded="false"><span>치료 기간과 비용은 어떻게 정해지나요?</span><span class="pm"></span></button><div class="pn"><div><div class="pi"><p class="nt">정밀진단 후 개인별 치료계획에 따라 안내합니다. 비급여 진료비는 이 페이지의 「비급여 진료비 안내」에서 확인하실 수 있습니다.</p></div></div></div></div><div class="ai"><button type="button" aria-expanded="false"><span>MTA 교정은 누구나 가능한가요?</span><span class="pm"></span></button><div class="pn"><div><div class="pi"><p class="nt">치아 이동 범위가 제한적일 수 있어, 구강 상태와 교합 평가 후 치료 가능 여부를 결정합니다.</p></div></div></div></div><div class="ai"><button type="button" aria-expanded="false"><span>비급여 진료비는 어디에서 확인하나요?</span><span class="pm"></span></button><div class="pn"><div><div class="pi"><p class="nt">이 페이지에서 확인하실 수 있고, 내원하셔서 문의하셔도 됩니다. 연령·구강 상태에 따라 실제 안내 금액은 달라질 수 있습니다.</p></div></div></div></div><div class="ai"><button type="button" aria-expanded="false"><span>평일 야간이나 일요일에도 교정 상담이 가능한가요?</span><span class="pm"></span></button><div class="pn"><div><div class="pi"><p class="nt">매주 목요일은 진료를 밤 9시(21:00)까지 이어가며 야간 교정상담은 마지막 예약 20:30(밤 8시 30분)까지 예약할 수 있고, 토요일은 오후 2시 30분~7시(14:30~19:00) 주말 오후 교정 진료를 합니다. 월·화·수·금은 10:00~19:00(마지막 예약 18:30)이며, 그 외 야간이나 일요일 상담을 원하시면 카카오톡 채널로 사전 문의해 주세요. 일정을 조율해 별도 예약으로 진행하며, 1시간에 최대 2명만 받는 대기 없는 예약제로 치과교정과 전문의가 1:1로 직접 진료합니다.</p></div></div></div></div><div class="ai"><button type="button" aria-expanded="false"><span>상담실장이 상담하나요, 원장님이 직접 상담하나요?</span><span class="pm"></span></button><div class="pn"><div><div class="pi"><p class="nt">엠에스치과교정과의원은 상담실장 없이 치과교정과 전문의 김소민 대표원장이 첫 상담부터 정밀진단, 치료 마무리까지 1:1로 직접 진행합니다.</p></div></div></div></div><div class="ai"><button type="button" aria-expanded="false"><span>주차는 어디에 할 수 있나요?</span><span class="pm"></span></button><div class="pn"><div><div class="pi"><p class="nt">건물 내 별도 주차장은 없으며, 도보 8분 거리의 강남치매안심센터 공영주차장 등 인근 공영주차장을 이용하실 수 있습니다. 대중교통 이용 시 선정릉역 4번 출구에서 도보 2분 거리입니다.</p></div></div></div></div><div class="ai"><button type="button" aria-expanded="false"><span>인비절라인과 엔젤얼라이너의 차이는 무엇인가요?</span><span class="pm"></span></button><div class="pn"><div><div class="pi"><p class="nt">두 장치 모두 투명교정 장치이며, 3D 구강스캔 및 정밀진단 후 치아 이동량·구강 상태·예산에 맞춰 가장 적합한 장치를 원장님이 직접 비교 설명해 드립니다.</p></div></div></div></div></div></div>
+<div class="sub" id="faq"><div class="eb">FAQ</div><h2 class="st"><span class="tl">자주 묻는 질문</span></h2><div class="acc"><div class="ai"><button type="button" aria-expanded="false"><span>예약은 어떻게 하나요?</span><span class="pm"></span></button><div class="pn"><div><div class="pi"><p class="nt">네이버 예약에서 시간을 고르시거나, 전화, 문자, 카카오톡 채팅을 통해 문의해 주세요. 방문 시간을 함께 맞춰 드립니다.</p></div></div></div></div><div class="ai"><button type="button" aria-expanded="false"><span>교정 진단에서는 어떤 검사를 하나요?</span><span class="pm"></span></button><div class="pn"><div><div class="pi"><p class="nt">구강검진과 파노라마 촬영, 구강 3D 스캔 등으로 진단 자료를 모아 분석합니다. 필요한 검사는 구강 상태에 따라 달라질 수 있습니다.</p></div></div></div></div><div class="ai"><button type="button" aria-expanded="false"><span>치료 기간과 비용은 어떻게 정해지나요?</span><span class="pm"></span></button><div class="pn"><div><div class="pi"><p class="nt">정밀진단 후 개인별 치료계획에 따라 안내합니다. 비급여 진료비는 이 페이지의 「비급여 진료비 안내」에서 확인하실 수 있습니다.</p></div></div></div></div><div class="ai"><button type="button" aria-expanded="false"><span>MTA 교정은 누구나 가능한가요?</span><span class="pm"></span></button><div class="pn"><div><div class="pi"><p class="nt">치아 이동 범위가 제한적일 수 있어, 구강 상태와 교합 평가 후 치료 가능 여부를 결정합니다.</p></div></div></div></div><div class="ai"><button type="button" aria-expanded="false"><span>비급여 진료비는 어디에서 확인하나요?</span><span class="pm"></span></button><div class="pn"><div><div class="pi"><p class="nt">이 페이지에서 확인하실 수 있고, 내원하셔서 문의하셔도 됩니다. 연령·구강 상태에 따라 실제 안내 금액은 달라질 수 있습니다.</p></div></div></div></div><div class="ai"><button type="button" aria-expanded="false"><span>평일 점심시간·야간이나 일요일에도 교정 상담이 가능한가요?</span><span class="pm"></span></button><div class="pn"><div><div class="pi"><p class="nt">점심시간에는 별도 휴진 없이 진료하므로, 직장인은 점심시간에 교정 상담과 치료를 받고 바로 복귀하실 수 있습니다. 매주 목요일은 진료를 밤 9시(21:00)까지 이어가며 야간 교정상담은 마지막 예약 20:30(밤 8시 30분)까지 예약할 수 있고, 토요일은 오후 2시 30분~7시(14:30~19:00) 주말 오후 교정 진료를 합니다. 월·화·수·금은 10:00~19:00(마지막 예약 18:30)이며, 그 외 야간이나 일요일 상담을 원하시면 카카오톡 채널로 사전 문의해 주세요. 일정을 조율해 별도 예약으로 진행하며, 1시간에 최대 2명만 받는 대기 없는 예약제로 치과교정과 전문의가 1:1로 직접 진료합니다.</p></div></div></div></div><div class="ai"><button type="button" aria-expanded="false"><span>상담실장이 상담하나요, 원장님이 직접 상담하나요?</span><span class="pm"></span></button><div class="pn"><div><div class="pi"><p class="nt">엠에스치과교정과의원은 상담실장 없이 치과교정과 전문의 김소민 대표원장이 첫 상담부터 정밀진단, 치료 마무리까지 1:1로 직접 진행합니다.</p></div></div></div></div><div class="ai"><button type="button" aria-expanded="false"><span>주차는 어디에 할 수 있나요?</span><span class="pm"></span></button><div class="pn"><div><div class="pi"><p class="nt">건물 내 별도 주차장은 없으며, 도보 8분 거리의 강남치매안심센터 공영주차장 등 인근 공영주차장을 이용하실 수 있습니다. 대중교통 이용 시 선정릉역 4번 출구에서 도보 2분 거리입니다.</p></div></div></div></div><div class="ai"><button type="button" aria-expanded="false"><span>인비절라인과 엔젤얼라이너의 차이는 무엇인가요?</span><span class="pm"></span></button><div class="pn"><div><div class="pi"><p class="nt">두 장치 모두 투명교정 장치이며, 3D 구강스캔 및 정밀진단 후 치아 이동량·구강 상태·예산에 맞춰 가장 적합한 장치를 원장님이 직접 비교 설명해 드립니다.</p></div></div></div></div></div></div>
 <div class="sub" id="review" style="margin:54px 0 0"><div class="eb">Review</div><h2 class="st"><span class="tl">네이버 리뷰 작성 안내</span></h2><p class="lead">진료 후 소중한 후기를 남겨주세요. 아래 QR을 카메라로 비추면 바로 쓸 수 있어요.</p><div class="rv2"><figure class="rvq"><img src="img/review_qr.png" alt="네이버 리뷰 작성 QR 코드" width="320" height="320" loading="lazy"><figcaption>카메라로 QR을 비춰주세요</figcaption></figure><div class="rvs"><div class="rvb on"><b class="rvt">1. 네이버 예약으로 오신 분</b><span class="rvn">영수증 없어도 가능</span><ol><li>QR 스캔 후 ‘리뷰 쓰기’ 누르기</li><li>‘예약 내역’ 선택하기<small>(또는 네이버 앱 알림의 ‘리뷰 쓰기’ 누르기)</small></li><li>간단한 후기 작성 후 등록</li></ol></div><div class="rvb"><b class="rvt">2. 일반 방문 · 현장 결제하신 분</b><ol><li>QR 스캔 후 ‘리뷰 쓰기’ 누르기</li><li>종이 영수증 찍기 또는 카드 내역 선택<small>(종이 영수증이 없어도 네이버페이 카드 연동으로 가능해요)</small></li><li>간단한 후기 작성 후 등록</li></ol></div><p class="rvf">※ 네이버 로그인 후, 본인 결제·본인 휴대폰으로만 작성하실 수 있습니다</p></div></div></div>
 </section>
 
@@ -334,6 +349,23 @@ function open(b){im.src=b.getAttribute('data-lb');im.alt=b.getAttribute('data-al
 function close(){lb.classList.remove('on');document.documentElement.style.overflow='';im.removeAttribute('src')}
 Array.prototype.forEach.call(document.querySelectorAll('.lbtn'),function(b){b.addEventListener('click',function(){open(b)})});
 px.addEventListener('click',close);sc.addEventListener('click',function(e){if(e.target===sc)close()});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('on'))close()});})();
+</script>
+<script>
+/* 영상·칼럼 목록: 7개부터는 처음 6개만 보이고 「더보기」로 펼치기 (HTML 에는 전체가 들어 있어 검색·AI 봇은 모두 읽습니다) */
+(function(){
+  var g=document.getElementById('vgrid'),btn=document.getElementById('vmore');
+  if(!g||!btn)return;
+  var cards=g.querySelectorAll('.vcard');
+  if(cards.length<=6)return;
+  var label='영상·칼럼 더보기 ('+(cards.length-6)+'편) ↓';
+  g.classList.add('vafter');
+  btn.textContent=label;btn.classList.add('show');
+  btn.addEventListener('click',function(){
+    var open=g.classList.toggle('vopen');
+    btn.setAttribute('aria-expanded',open?'true':'false');
+    btn.textContent=open?'접기 ↑':label;
+  });
+})();
 </script></body></html>
 
 

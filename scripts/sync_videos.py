@@ -1,0 +1,120 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""videos.json -> index.html 의 '진료 영상 · 칼럼' 목록 자동 갱신
+
+사용법 (이 저장소 폴더에서 실행)
+
+    python3 scripts/sync_videos.py           # index.html 영상 목록 다시 만들기
+    python3 scripts/sync_videos.py --check   # 바뀔 내용이 있는지만 확인 (파일은 그대로)
+
+videos.json 의 videos 배열에 영상을 추가 · 수정 · 삭제한 뒤 실행하면
+index.html 의 <!-- VIDEOS_START --> 와 <!-- VIDEOS_END --> 사이가
+날짜(date) 최신순으로 다시 만들어집니다.
+카드 모양(배지 + 제목 + 한 줄 요약 + 영상 보러 가기 링크)은 항상 같습니다.
+
+* 목록에는 모든 영상이 HTML 로 들어갑니다. 화면에서 7개부터는 '더보기'로 접히지만
+  검색봇(AI 포함)은 자바스크립트 없이도 전체 제목 · 요약 · 링크를 읽을 수 있습니다.
+"""
+
+import argparse
+import html
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+INDEX = ROOT / "index.html"
+DATA = ROOT / "videos.json"
+
+START = "<!-- VIDEOS_START -->"
+END = "<!-- VIDEOS_END -->"
+REQUIRED = ("badge", "title", "summary", "url")
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def load_videos(path=DATA):
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        sys.exit(f"videos.json 을 찾을 수 없습니다: {path}")
+    except json.JSONDecodeError as e:
+        sys.exit(f"videos.json 문법 오류 (줄 {e.lineno}, 칸 {e.colno}): {e.msg}")
+
+    videos = raw.get("videos") if isinstance(raw, dict) else raw
+    if not isinstance(videos, list):
+        sys.exit('videos.json 은 {"videos": [ ... ]} 형태여야 합니다.')
+
+    for i, v in enumerate(videos, 1):
+        if not isinstance(v, dict):
+            sys.exit(f"{i}번째 영상이 객체가 아닙니다.")
+        for key in REQUIRED:
+            if not str(v.get(key, "")).strip():
+                sys.exit(f"{i}번째 영상에 '{key}' 값이 비어 있습니다.")
+        date = str(v.get("date", "")).strip()
+        if date and not DATE_RE.match(date):
+            sys.exit(f"{i}번째 영상의 date 는 2026-12-05 처럼 적어 주세요: {date!r}")
+        if not str(v["url"]).startswith(("http://", "https://")):
+            sys.exit(f"{i}번째 영상의 url 이 http(s) 주소가 아닙니다: {v['url']!r}")
+
+    # 날짜 최신순. 날짜가 같으면 videos.json 에 적은 순서를 그대로 둡니다(안정 정렬).
+    return sorted(videos, key=lambda v: str(v.get("date", "")).strip(), reverse=True)
+
+
+def card(v):
+    return (
+        '<article class="vcard">'
+        f'<div class="vtop"><span class="vbadge">{html.escape(str(v["badge"]).strip())}</span></div>'
+        f'<h3>{html.escape(str(v["title"]).strip())}</h3>'
+        f'<p class="vsum">{html.escape(str(v["summary"]).strip())}</p>'
+        f'<a class="vlink" href="{html.escape(str(v["url"]).strip(), quote=True)}" '
+        'target="_blank" rel="noopener">영상 보러 가기 →</a>'
+        "</article>"
+    )
+
+
+def block(videos):
+    return "\n".join([START] + [card(v) for v in videos] + [END])
+
+
+def splice(page, new_block):
+    if page.count(START) != 1 or page.count(END) != 1:
+        sys.exit(
+            f"index.html 에서 {START} / {END} 주석을 하나씩 찾지 못했습니다 "
+            f"(현재 {page.count(START)}개 / {page.count(END)}개)."
+        )
+    head, rest = page.split(START, 1)
+    _, tail = rest.split(END, 1)
+    return head + new_block + tail
+
+
+def main():
+    ap = argparse.ArgumentParser(description="videos.json 으로 index.html 영상 목록을 갱신합니다.")
+    ap.add_argument("--check", action="store_true", help="파일을 고치지 않고 최신 상태인지만 확인")
+    args = ap.parse_args()
+
+    videos = load_videos()
+    page = INDEX.read_text(encoding="utf-8")
+    updated = splice(page, block(videos))
+
+    if args.check:
+        if updated == page:
+            print(f"OK — index.html 영상 목록이 videos.json 과 같습니다 (영상 {len(videos)}개).")
+            return 0
+        print(f"DIFF — index.html 영상 목록이 videos.json 과 다릅니다 (영상 {len(videos)}개). "
+              "scripts/sync_videos.py 를 실행해 갱신하세요.")
+        return 1
+
+    if updated == page:
+        print(f"변경 없음 — 영상 {len(videos)}개, index.html 그대로입니다.")
+        return 0
+
+    INDEX.write_text(updated, encoding="utf-8")
+    print(f"index.html 영상 목록을 갱신했습니다 — 영상 {len(videos)}개, 날짜 최신순.")
+    for v in videos:
+        print(f"  {v.get('date', '(날짜 없음)'):10s}  [{v['badge']}] {v['title']}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
