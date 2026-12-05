@@ -2,6 +2,10 @@
 
 - index.html : 홈페이지 한 장 (글 · 디자인 · 버튼이 모두 이 파일 안에 있어요)
 - img/       : 홈페이지에 쓰인 사진들
+- videos.json : 「진료 영상 · 칼럼」 목록 원본 (영상 추가는 이 파일에만)
+- scripts/sync_videos.py : videos.json 을 index.html 영상 목록에 반영하는 스크립트
+  · 사용법은 scripts/README-videos.md 를 보세요.
+    (python3 scripts/sync_videos.py 로 실행, python3 scripts/sync_videos.py --check 로 확인)
 
 클로드로 고치실 때
 1) 이 폴더(ms-ortho-site)를 컴퓨터에 풀어 둡니다.
