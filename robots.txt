@@ -22,4 +22,4 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://msortho.kr/sitemap.xml
+Sitemap: https://www.msortho.kr/sitemap.xml
