@@ -21,7 +21,7 @@
 - [브라켓 교정](https://www.msortho.kr/bracket/): 발치 300만원부터 · 비발치 280만원부터, 월 7만원
 - [MTA 교정](https://www.msortho.kr/mta/): 편악 90만원 / 양악 160만원, 월 5만원
 - [유지장치](https://www.msortho.kr/fee/#retainer): 가철성·투명(ITP·비베라·엔젤)·부착식
-- [구강검진·일반진료](https://www.msortho.kr/fee/#cavity): 건강보험 스케일링, 구강검진, 충치·레진, 실란트
+- [구강검진·일반진료](https://www.msortho.kr/#care): 건강보험 스케일링, 구강검진, 충치·레진, 실란트
 
 ## 원장
 - [약력·자격](https://www.msortho.kr/doctor/): 서울대학교 치과대학 졸업, 일본 도호쿠대학(Tohoku University) 치과교정과 레지던트 수료, 보건복지부 인증 치과교정과 전문의, 차의과학대학교 의학전문대학원 치과학교실 외래교수(재임 중)
