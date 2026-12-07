@@ -132,6 +132,9 @@ table.pt small{display:block;font-weight:400;font-size:13.5px;color:var(--sub);m
 /* 사진 */
 .shot{margin-top:16px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
 .shot img{width:100%;height:auto}
+.mapshot{display:block;margin-top:16px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;text-decoration:none;cursor:zoom-in}
+.mapshot img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.mapshot span{display:block;padding:10px 14px 12px;font-size:12.5px;font-weight:600;color:var(--ac)}
 .feeimg{display:block;margin-top:14px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;text-decoration:none}
 .feeimg img{width:100%;height:auto}
 .feeimg span{display:block;padding:9px 13px 11px;font-size:12.5px;font-weight:600;color:var(--ac)}
