@@ -137,7 +137,7 @@ table.pt small{display:block;font-weight:400;font-size:13.5px;color:var(--sub);m
 .feeimg span{display:block;padding:9px 13px 11px;font-size:12.5px;font-weight:600;color:var(--ac)}
 
 /* 푸터 */
-footer{background:#14221b;color:#c3d0c8;padding:38px 24px 130px;font-size:14px;line-height:1.85;margin-top:54px}
+footer{background:#14221b;color:#c3d0c8;padding:38px 24px 200px;font-size:14px;line-height:1.85;margin-top:54px}
 footer .in{max-width:860px;margin:0 auto}
 footer .lg{font-family:'Noto Serif KR',serif;font-size:18px;color:#fff;margin-bottom:8px;font-weight:600;letter-spacing:.05em}
 footer nav{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 16px}
@@ -154,7 +154,7 @@ footer .disc{margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,
 .bar .btn.tl2{flex:.8;background:var(--deep);color:#fff}
 
 /* 카카오톡 1:1 채팅 바로가기 — 하단 고정 띠(.bar) 위에 떠 있는 버튼 */
-.kfl{position:fixed;z-index:85;right:max(14px,calc((100vw - 1120px)/2 + 14px));bottom:calc(88px + env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:8px;height:52px;padding:0 18px 0 15px;border-radius:99px;background:#1B4332;color:#FBFBF8;font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-weight:700;font-size:15px;line-height:1;letter-spacing:-.01em;text-decoration:none;box-shadow:0 14px 30px -12px rgba(27,67,50,.72),0 0 0 1px rgba(251,251,248,.16);transition:transform .2s ease,background .2s ease}
+.kfl{position:fixed;z-index:85;right:max(14px,calc((100vw - 1120px)/2 + 14px));bottom:calc(88px + env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:8px;height:52px;padding:0 18px 0 15px;border-radius:99px;background:#1B4332;color:#FBFBF8;font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-weight:700;font-size:15px;line-height:1;letter-spacing:-.01em;text-decoration:none;box-shadow:0 14px 30px -12px rgba(27,67,50,.72),0 0 0 1.5px rgba(251,251,248,.55);transition:transform .2s ease,background .2s ease}
 .kfl:hover{background:#14503b}
 .kfl:active{transform:scale(.97)}
 .kfl .kfl-ic{display:flex;flex:none}
