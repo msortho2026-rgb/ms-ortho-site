@@ -217,6 +217,15 @@ footer .disc{margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,
 footer .fnav{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0 4px}
 footer .fnav a{font-size:12.5px;color:#c3d0c8;text-decoration:none;border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:4px 11px}
 footer .fnav a:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.4)}
+/* 카카오톡 1:1 채팅 바로가기 — 하단 고정 띠(.bar) 위에 떠 있는 버튼 */
+.kfl{position:fixed;z-index:85;right:max(14px,calc((100vw - 1120px)/2 + 14px));bottom:calc(88px + env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:8px;height:52px;padding:0 18px 0 15px;border-radius:99px;background:#1B4332;color:#FBFBF8;font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-weight:700;font-size:15px;line-height:1;letter-spacing:-.01em;text-decoration:none;box-shadow:0 14px 30px -12px rgba(27,67,50,.72),0 0 0 1px rgba(251,251,248,.16);transition:transform .2s ease,background .2s ease}
+.kfl:hover{background:#14503b}
+.kfl:active{transform:scale(.97)}
+.kfl .kfl-ic{display:flex;flex:none}
+.kfl .kfl-ic svg{width:24px;height:24px;display:block}
+.kfl .kfl-t{white-space:nowrap}
+.kfl:focus-visible{outline:3px solid #FEE500;outline-offset:3px}
+@media (max-width:520px){.kfl{height:48px;font-size:14px;padding:0 15px 0 12px;gap:7px}.kfl .kfl-ic svg{width:21px;height:21px}}
 </style>
 <link rel="canonical" href="https://www.msortho.kr/">
 <link rel="alternate" hreflang="ko" href="https://www.msortho.kr/">
@@ -574,7 +583,7 @@ footer .fnav a:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,2
 <p class="nt hrs" style="margin:16px 2px 0"><b>점심시간에는 별도 휴진 없이 진료합니다.</b> 바쁜 직장인은 점심시간을 이용해 교정 상담과 치료를 받고 바로 복귀하실 수 있으며, 점심시간 방문은 미리 예약해 주시면 대기를 줄여 원활하게 진행됩니다. 목요일 야간 19:00~21:00 교정 상담(마지막 예약 20:30) 및 토요일 오후(14:30~19:00) 외에 추가 야간 교정 상담이 필요하신 경우, 카카오톡 채널로 사전 문의 주시면 일정 조율 후 별도 예약으로 진행해 드립니다. 일요일과 공휴일은 정기 휴진(일요일 교정 상담은 사전 문의 후 별도 예약)입니다. 모든 예약은 대기를 줄이기 위해 1시간에 최대 2명만 예약받는 예약제로 진행합니다.</p>
 <p class="moreline"><a class="more" href="/visit/">오시는 길·진료시간 자세히 보기 →</a></p><div class="btns"><a class="btn p" href="https://m.booking.naver.com/booking/16/bizes/1783010" target="_blank" rel="noopener">네이버 예약하기</a><a class="btn g" href="https://m.place.naver.com/hospital/2055760953/home" target="_blank" rel="noopener">길찾기</a></div><div id="channels" style="margin-top:28px"><div class="eb">Channels</div><h3 style="font-family:'Noto Serif KR',serif;font-size:22px;margin-bottom:6px">공식 채널 바로가기</h3><p class="nt">예약·사전 문의부터 원내 소식까지 모든 공식 채널이 연결되어 있습니다.</p><div class="chgrid">
 <a class="chbtn" href="https://m.booking.naver.com/booking/16/bizes/1783010" target="_blank" rel="noopener"><span>네이버 예약</span><small>바로가기 ↗</small></a>
-<a class="chbtn" href="https://pf.kakao.com/_iqxgFX" target="_blank" rel="noopener"><span>카카오톡 채널</span><small>사전문의 ↗</small></a>
+<a class="chbtn" href="https://pf.kakao.com/_iqxgFX/chat" target="_blank" rel="noopener"><span>카카오톡 채널</span><small>사전문의 ↗</small></a>
 <a class="chbtn" href="https://www.instagram.com/ms.ortho/" target="_blank" rel="noopener"><span>인스타그램</span><small>@ms.ortho ↗</small></a>
 <a class="chbtn" href="https://blog.naver.com/msorthoclinic" target="_blank" rel="noopener"><span>네이버 블로그</span><small>바로가기 ↗</small></a>
 <a class="chbtn" href="https://www.threads.com/@ms.ortho" target="_blank" rel="noopener"><span>스레드</span><small>@ms.ortho ↗</small></a>
@@ -646,7 +655,8 @@ px.addEventListener('click',close);sc.addEventListener('click',function(e){if(e.
     btn.textContent=open?'접기 ↑':label;
   });
 })();
-</script></body></html>
+</script><a class="kfl" href="https://pf.kakao.com/_iqxgFX/chat" target="_blank" rel="noopener" aria-label="카카오톡 1:1 상담 채팅창 열기"><span class="kfl-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#FEE500" d="M12 3.15c-4.9 0-8.87 3.13-8.87 6.99 0 2.44 1.62 4.58 4.06 5.86l-.92 3.35c-.08.3.26.54.53.36l3.93-2.6c.42.05.84.08 1.27.08 4.9 0 8.87-3.13 8.87-6.99S16.9 3.15 12 3.15z"/></svg></span><span class="kfl-t">카톡 상담</span></a>
+</body></html>
 
 
 

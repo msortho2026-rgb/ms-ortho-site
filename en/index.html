@@ -364,6 +364,15 @@ footer .disc{margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,
   .dl dt{flex:none;padding-top:0}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+/* 카카오톡 1:1 채팅 바로가기 — 하단 고정 띠(.bar) 위에 떠 있는 버튼 */
+.kfl{position:fixed;z-index:85;right:max(14px,calc((100vw - 1120px)/2 + 14px));bottom:calc(88px + env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:8px;height:52px;padding:0 18px 0 15px;border-radius:99px;background:#1B4332;color:#FBFBF8;font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-weight:700;font-size:15px;line-height:1;letter-spacing:-.01em;text-decoration:none;box-shadow:0 14px 30px -12px rgba(27,67,50,.72),0 0 0 1px rgba(251,251,248,.16);transition:transform .2s ease,background .2s ease}
+.kfl:hover{background:#14503b}
+.kfl:active{transform:scale(.97)}
+.kfl .kfl-ic{display:flex;flex:none}
+.kfl .kfl-ic svg{width:24px;height:24px;display:block}
+.kfl .kfl-t{white-space:nowrap}
+.kfl:focus-visible{outline:3px solid #FEE500;outline-offset:3px}
+@media (max-width:520px){.kfl{height:48px;font-size:14px;padding:0 15px 0 12px;gap:7px}.kfl .kfl-ic svg{width:21px;height:21px}}
 </style>
 </head>
 <body>
@@ -391,7 +400,7 @@ footer .disc{margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,
         <a class="btn p" href="https://m.booking.naver.com/booking/16/bizes/1783010" target="_blank" rel="noopener">Book on Naver</a>
         <a class="btn g" href="tel:+821058627528">Call 010-5862-7528</a>
       </div>
-      <p class="mini">Mon · Tue · Wed · Fri 10:00–19:00 · Thu until 21:00 · Sat 14:30–19:00 · Sun &amp; Public Holidays closed · Max 2 patients per hour</p>
+      <p class="mini">Mon · Tue · Wed · Fri 10:00–19:00 · Thu 10:00–21:00 (19:00–21:00 orthodontic consultation only, last booking 20:30) · Sat 14:30–19:00 · Sun &amp; Public Holidays closed · Max 2 patients per hour</p>
     </div>
     <div class="vis">
       <div class="pc"><img src="/img/room.jpg" alt="Treatment room at MS Orthodontics in Gangnam, Seoul" width="1600" height="1200"></div>
@@ -491,7 +500,7 @@ footer .disc{margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,
   </dl>
   <div class="btns">
     <a class="btn p" href="https://m.booking.naver.com/booking/16/bizes/1783010" target="_blank" rel="noopener">Naver Booking</a>
-    <a class="btn g" href="https://pf.kakao.com/_iqxgFX" target="_blank" rel="noopener">KakaoTalk Channel</a>
+    <a class="btn g" href="https://pf.kakao.com/_iqxgFX/chat" target="_blank" rel="noopener">KakaoTalk Channel</a>
     <a class="btn g" href="tel:+821058627528">Call / Text (010-5862-7528)</a>
   </div>
   <p class="mini">For the full Korean-language site with videos, the complete fee table and FAQ, see <a href="https://www.msortho.kr/" hreflang="ko" lang="ko" style="color:var(--deep);font-weight:600">엠에스치과교정과치과의원</a>.</p>
@@ -507,8 +516,9 @@ footer .disc{margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,
 </div>
 <div class="bar"><div class="in">
   <a class="btn bk" href="https://m.booking.naver.com/booking/16/bizes/1783010" target="_blank" rel="noopener">Naver Booking</a>
-  <a class="btn kc" href="https://pf.kakao.com/_iqxgFX" target="_blank" rel="noopener">KakaoTalk</a>
+  <a class="btn kc" href="https://pf.kakao.com/_iqxgFX/chat" target="_blank" rel="noopener">KakaoTalk</a>
   <a class="btn tl2" href="tel:+821058627528">Call</a>
 </div></div>
+<a class="kfl" href="https://pf.kakao.com/_iqxgFX/chat" target="_blank" rel="noopener" aria-label="Open KakaoTalk 1:1 chat"><span class="kfl-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#FEE500" d="M12 3.15c-4.9 0-8.87 3.13-8.87 6.99 0 2.44 1.62 4.58 4.06 5.86l-.92 3.35c-.08.3.26.54.53.36l3.93-2.6c.42.05.84.08 1.27.08 4.9 0 8.87-3.13 8.87-6.99S16.9 3.15 12 3.15z"/></svg></span><span class="kfl-t">KakaoTalk Chat</span></a>
 </body>
 </html>
