@@ -10,9 +10,11 @@
 videos.json 의 videos 배열에 영상을 추가 · 수정 · 삭제한 뒤 실행하면
 index.html 의 <!-- VIDEOS_START --> 와 <!-- VIDEOS_END --> 사이가
 날짜(date) 최신순으로 다시 만들어집니다.
-카드 모양(배지 + 제목 + 한 줄 요약 + 작성자·날짜 + 영상 보러 가기 링크)은 항상 같습니다.
+카드 모양(배지 + 제목 + 한 줄 요약 + 작성자·날짜 + 링크)은 항상 같습니다.
 작성자 줄은 아래 AUTHOR 값과 각 영상의 date 로 자동으로 만들어집니다.
   예) 김소민 원장(치과교정과 전문의) · 2026.12.03
+링크 문구는 기본 '영상 보러 가기 →' 이고, 항목에 선택 필드 link_label 을 넣으면
+그 문구로 바뀝니다. (예: 블로그 칼럼은 "칼럼 읽어 보기 →")
 
 * 목록에는 모든 영상이 HTML 로 들어갑니다. 화면에서 7개부터는 '더보기'로 접히지만
   검색봇(AI 포함)은 자바스크립트 없이도 전체 제목 · 요약 · 링크를 읽을 수 있습니다.
@@ -36,6 +38,9 @@ DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 # 카드마다 표시되는 작성자. 영상·칼럼은 모두 김소민 대표원장이 직접 만들었습니다.
 AUTHOR = "김소민 원장(치과교정과 전문의)"
+
+# 링크 문구 기본값. 항목에 link_label 이 있으면 그 값을 씁니다.
+DEFAULT_LINK_LABEL = "영상 보러 가기 →"
 
 
 def fmt_date(value):
@@ -86,6 +91,12 @@ def byline(v):
     )
 
 
+def link_label(v):
+    """항목의 link_label 이 있으면 그 문구, 없으면 기본 '영상 보러 가기 →'"""
+    label = str(v.get("link_label") or "").strip()
+    return label or DEFAULT_LINK_LABEL
+
+
 def card(v):
     return (
         '<article class="vcard">'
@@ -94,7 +105,7 @@ def card(v):
         f'<p class="vsum">{html.escape(str(v["summary"]).strip())}</p>'
         f'<p class="vmeta">{byline(v)}</p>'
         f'<a class="vlink" href="{html.escape(str(v["url"]).strip(), quote=True)}" '
-        'target="_blank" rel="noopener">영상 보러 가기 →</a>'
+        f'target="_blank" rel="noopener">{html.escape(link_label(v))}</a>'
         "</article>"
     )
 
