@@ -28,7 +28,14 @@
 - [약력·자격](https://www.msortho.kr/doctor/): 서울대학교 치과대학 졸업, 일본 도호쿠대학(Tohoku University) 치과교정과 레지던트 수료, 보건복지부 인증 치과교정과 전문의, 차의과학대학교 의학전문대학원 치과학교실 외래교수(재임 중)
 
 ## 칼럼
-- [40·50대 성인·중장년 치아교정 — 선정릉역치과·선릉역치과 잇몸 맞춤 교정](https://blog.naver.com/msorthoclinic/224508744197): 40·50대 중장년층 교정에서 잇몸뼈(치조골) 상태를 먼저 점검하는 순서, 앞니 벌어짐과 아래 앞니가 몰리는 변화, 부분 교정 범위를 정하는 기준을 정리한 칼럼입니다.
+- [원장 칼럼 전체](https://www.msortho.kr/columns/): 진료실에서 자주 받는 질문을 대표원장이 직접 정리한 글 모음
+- [40·50대 성인·중장년 치아교정, 잇몸이 약해도 가능할까요?](https://www.msortho.kr/columns/adult-ortho/): 중장년층 교정에서 잇몸뼈(치조골) 상태를 먼저 점검하는 순서, 앞니 벌어짐과 아래 앞니가 몰리는 변화, 부분 교정 범위를 정하는 기준
+- [교정 중·유지기간 스케일링, 안쪽 면 관리가 핵심입니다](https://www.msortho.kr/columns/scaling/): 브라켓 주변과 고정식 유지장치 안쪽 면에 치석이 쌓이는 이유, 교정 중·유지 기간 스케일링 기준, 가철성 유지장치 전환
+- [교정 끝난 뒤 쓰는 유지장치, 가철성·투명·부착식 종류별로 살펴보기](https://www.msortho.kr/columns/retainer/): 가철성·ITP 투명·비베라·엔젤·부착식 리테이너의 특징과 비용 안내
+- [치아교정, 꼭 이를 뽑아야 할까? 재교정 상담에서 느끼는 사전 상담의 중요성](https://www.msortho.kr/columns/extraction/): 발치와 비발치를 가르는 공간 분석(악궁 폭·어금니 후방 이동·치간삭제), 안모 변화와 사전 상담의 원칙
+- [비급여 진료비 안내 읽는 법](https://www.msortho.kr/columns/fee-guide/): 교정진단·투명교정·브라켓·MTA·유지장치·충치치료 표를 칸별로 읽는 방법
+- [나이 들수록 아래 앞니가 겹치는 이유 — 치아의 '생리적 근심이동'](https://www.msortho.kr/columns/mesial-drift/): 생리적 근심이동의 세 가지 원인과 정기 검진으로 치열 변화를 살피는 방법
+- [엄마의 치열에 남은 세월](https://www.msortho.kr/columns/mothers-teeth/): 치과교정과 의사인 딸이 엄마의 치열 변화를 돌아본 글
 
 ## 참고
 - [English Overview](https://www.msortho.kr/en/)

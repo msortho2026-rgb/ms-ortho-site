@@ -1,0 +1,70 @@
+/* 엠에스치과교정과치과의원 — 원장 칼럼(/columns/) 전용 스타일
+   색·폰트 토큰은 sub.css 의 실제 값(--deep #14503b, --bg #fbfbf8, --ac #1f8a62, --line #dde3db)을 그대로 씁니다. */
+
+/* ── 목록 ───────────────────────────────────────────── */
+.clist{display:grid;gap:12px;margin-top:20px}
+@media(min-width:760px){.clist{grid-template-columns:1fr 1fr;gap:14px}}
+.ccard{display:flex;flex-direction:column;gap:5px;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;transition:border-color .2s,background .2s}
+.ccard:hover{border-color:var(--ac);background:#fcfdfa}
+.cmeta{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--dim)}
+.ctag{display:inline-block;font-size:11.5px;font-weight:700;color:var(--deep);background:var(--soft);border-radius:99px;padding:2px 9px;letter-spacing:.01em;white-space:nowrap}
+.cmeta time{font-family:'EB Garamond',serif;font-size:13px;letter-spacing:.02em;color:var(--dim)}
+.ctitle{font-family:'Noto Serif KR',serif;font-size:17.5px;font-weight:600;line-height:1.5;color:var(--ink);letter-spacing:-.015em;margin:3px 0 0}
+.csum{font-size:14px;line-height:1.7;color:var(--sub);margin:2px 0 0}
+.cmore{margin-top:8px;font-size:12.5px;font-weight:700;color:var(--ac);letter-spacing:.01em}
+
+/* ── 글 상단 ────────────────────────────────────────── */
+.byline{margin-top:14px;font-size:12.5px;color:var(--dim);line-height:1.6}
+.byline b{font-weight:600;color:var(--sub)}
+.byline span{margin-left:6px;font-family:'EB Garamond',serif;font-size:14px;letter-spacing:.02em}
+.backlink{margin-top:20px;font-size:13px;font-weight:600}
+.backlink a{color:var(--ac);text-decoration:none}
+.backlink a:hover{text-decoration:underline}
+
+/* ── 본문 ───────────────────────────────────────────── */
+.prose{margin-top:6px}
+.prose>p{font-size:16.5px;line-height:1.9;color:var(--sub);margin-top:15px}
+.prose h2{font-family:'Noto Serif KR',serif;font-weight:600;font-size:clamp(20px,4.7vw,24px);line-height:1.45;letter-spacing:-.015em;color:var(--ink);margin:44px 0 0;padding-top:18px;border-top:1px solid var(--line)}
+.prose h2:first-child{margin-top:18px;border-top:0;padding-top:0}
+.prose h3{font-family:'Noto Serif KR',serif;font-size:17px;font-weight:600;margin:26px 0 0;line-height:1.55;color:var(--ink)}
+.prose p+p{margin-top:12px}
+.prose blockquote{margin:20px 0 0;padding:15px 18px;border-left:3px solid var(--ac);background:#fff;border-radius:0 12px 12px 0;font-family:'Noto Serif KR',serif;font-size:16px;line-height:1.85;color:var(--deep)}
+.prose blockquote p{margin:0}
+.prose blockquote p+p{margin-top:5px}
+.prose ul.bullet{margin-top:13px}
+.prose ul.bullet li{font-size:16px;line-height:1.8}
+.prose .q{margin-top:22px;font-family:'Noto Serif KR',serif;font-weight:600;font-size:16.5px;line-height:1.55;color:var(--ink)}
+.prose .a{margin-top:6px;font-size:16px;line-height:1.82;color:var(--sub)}
+.prose .ref{margin-top:30px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.75;color:var(--dim)}
+.prose .ref b{display:block;font-size:12px;font-weight:700;color:var(--sub);margin-bottom:4px;letter-spacing:.02em}
+.prose .lk{font-weight:600;color:var(--deep);text-decoration:none;border-bottom:1px solid #bcd6c9}
+.prose .lk:hover{border-bottom-color:var(--ac);color:var(--ac)}
+.prose .reel{display:flex;align-items:center;gap:10px;margin-top:18px;padding:13px 16px;background:var(--soft);border:1px solid #cfe3d8;border-radius:13px;text-decoration:none;color:var(--deep);font-size:14.5px;font-weight:600;line-height:1.55}
+.prose .reel:hover{border-color:var(--ac)}
+.prose .reel small{display:block;font-size:11.5px;font-weight:700;color:var(--ac);letter-spacing:.06em}
+
+/* ── 그림 ───────────────────────────────────────────── */
+figure.fig{margin:24px 0 0;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+figure.fig img{display:block;width:100%;height:auto;background:#fff}
+figure.fig figcaption{padding:10px 15px 12px;font-size:12.5px;line-height:1.62;color:var(--dim);border-top:1px solid var(--line);background:#fcfdfb}
+figure.fig figcaption b{color:var(--sub);font-weight:700}
+.figrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+@media(min-width:680px){.figrow{grid-template-columns:repeat(4,1fr)}}
+.figrow figure.fig{margin-top:0}
+.figrow figure.fig figcaption{font-size:11.5px;padding:8px 10px 10px;text-align:center}
+
+/* ── 표 안내 문구 ───────────────────────────────────── */
+.prose table.pt{margin-top:16px}
+.prose .tbnote{margin-top:8px;font-size:12.5px;color:var(--dim);line-height:1.65}
+
+/* ── 원문 · 이동 ────────────────────────────────────── */
+.srcnote{margin-top:28px;padding:13px 16px;border:1px dashed var(--line);border-radius:12px;background:#fff;font-size:13px;line-height:1.7;color:var(--dim)}
+.srcnote a{color:var(--ac);font-weight:600;text-decoration:none}
+.srcnote a:hover{text-decoration:underline}
+.postnav{display:grid;gap:10px;margin-top:34px;padding-top:18px;border-top:1px solid var(--line)}
+@media(min-width:640px){.postnav{grid-template-columns:1fr 1fr}}
+.postnav a{display:block;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 15px;transition:border-color .2s,background .2s}
+.postnav a:hover{border-color:var(--ac);background:var(--soft)}
+.postnav small{display:block;font-size:11.5px;font-weight:700;color:var(--ac);letter-spacing:.06em}
+.postnav b{display:block;margin-top:3px;font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.5}
+.postnav a.only{grid-column:1/-1}
