@@ -68,3 +68,14 @@ figure.fig figcaption b{color:var(--sub);font-weight:700}
 .postnav small{display:block;font-size:11.5px;font-weight:700;color:var(--ac);letter-spacing:.06em}
 .postnav b{display:block;margin-top:3px;font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.5}
 .postnav a.only{grid-column:1/-1}
+
+/* ── 주제 필터 ─────────────────────────────────────── */
+.cflt{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.cf{font:inherit;font-size:13px;font-weight:600;line-height:1.5;color:var(--deep);background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 14px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.cf:hover{border-color:var(--ac);background:var(--soft)}
+.cf.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+.cf .n{margin-left:5px;font-size:11.5px;font-weight:700;color:var(--dim)}
+.cf.on .n{color:rgba(255,255,255,.72)}
+.cf[hidden]{display:none}
+.ccard[hidden]{display:none}
+.cfempty{margin-top:18px;font-size:14.5px;color:var(--dim)}

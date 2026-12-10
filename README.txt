@@ -2,8 +2,8 @@
 
 - index.html : 홈페이지 한 장 (글 · 디자인 · 버튼이 모두 이 파일 안에 있어요)
 - img/       : 홈페이지에 쓰인 사진들
-- videos.json : 「진료 영상 · 칼럼」 목록 원본 (영상 추가는 이 파일에만)
-- scripts/sync_videos.py : videos.json 을 index.html 영상 목록에 반영하는 스크립트
+- videos.json : 「진료 영상 · 칼럼」 과 /columns/ 칼럼·영상 목록의 원본 (영상 추가는 이 파일에만)
+- scripts/sync_videos.py : videos.json 을 index.html 영상 목록과 columns/index.html 전체 목록에 반영하는 스크립트
   · 사용법은 scripts/README-videos.md 를 보세요.
     (python3 scripts/sync_videos.py 로 실행, python3 scripts/sync_videos.py --check 로 확인)
 

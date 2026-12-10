@@ -1,20 +1,41 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""videos.json -> index.html 의 '진료 영상 · 칼럼' 목록 자동 갱신
+"""videos.json -> index.html 영상 목록 + /columns/ 칼럼·영상 목록 자동 갱신
 
 사용법 (이 저장소 폴더에서 실행)
 
-    python3 scripts/sync_videos.py           # index.html 영상 목록 다시 만들기
+    python3 scripts/sync_videos.py           # index.html · columns/index.html 목록 다시 만들기
     python3 scripts/sync_videos.py --check   # 바뀔 내용이 있는지만 확인 (파일은 그대로)
 
 videos.json 의 videos 배열에 영상을 추가 · 수정 · 삭제한 뒤 실행하면
-index.html 의 <!-- VIDEOS_START --> 와 <!-- VIDEOS_END --> 사이가
-날짜(date) 최신순으로 다시 만들어집니다.
+1) index.html 의 <!-- VIDEOS_START --> 와 <!-- VIDEOS_END --> 사이(첫 화면 '진료 영상 · 칼럼')
+2) columns/index.html 의 <!-- ARCHIVE_START --> 와 <!-- ARCHIVE_END --> 사이(/columns/ 전체 목록)
+가 날짜(date) 최신순으로 다시 만들어집니다.
+
 카드 모양(배지 + 제목 + 한 줄 요약 + 작성자·날짜 + 링크)은 항상 같습니다.
 작성자 줄은 아래 AUTHOR 값과 각 영상의 date 로 자동으로 만들어집니다.
   예) 대표원장(치과교정과 전문의) · 2026.12.03
 링크 문구는 기본 '영상 보러 가기 →' 이고, 항목에 선택 필드 link_label 을 넣으면
 그 문구로 바뀝니다. (예: 블로그 칼럼은 "칼럼 읽어 보기 →")
+
+항목 필드
+  date (필수)     2026-12-10
+  badge (필수)    네이버 블로그 / 유튜브 쇼츠 / 인스타그램 릴스 / 페이스북 릴스
+  category (필수) 치과 안내 / 교정치료 QNA / 관리·유지 / 영상 / 다이어리
+                  -> /columns/ 목록의 주제 필터 버튼과 카드 태그에 쓰입니다.
+  title (필수)    제목
+  summary (필수)  한 줄 요약
+  url (필수)      원문 주소
+  link_label      (선택) 링크 문구
+  local           (선택) 홈페이지에 같은 글이 있으면 그 주소. 예) /columns/adult-ortho/
+                  -> /columns/ 목록 카드는 네이버 블로그 대신 이 주소로 연결합니다(같은 글이 두 번 보이지 않게).
+  local_title     (선택) 홈페이지 글의 제목이 다를 때 /columns/ 목록에 보여 줄 제목
+  local_summary   (선택) 홈페이지 글의 요약이 다를 때 /columns/ 목록에 보여 줄 요약
+
+"columns_only" 배열 (선택)
+  네이버 블로그·유튜브 원문 없이 홈페이지에만 있는 칼럼은 videos 가 아니라 columns_only 에 넣습니다.
+  이 항목은 첫 화면 목록에는 나오지 않고 /columns/ 목록에만 나옵니다.
+  필드: date, category, title, summary, url(예: /columns/scaling/)
 
 * 목록에는 모든 영상이 HTML 로 들어갑니다. 화면에서 7개부터는 '더보기'로 접히지만
   검색봇(AI 포함)은 자바스크립트 없이도 전체 제목 · 요약 · 링크를 읽을 수 있습니다.
@@ -29,12 +50,18 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 INDEX = ROOT / "index.html"
+ARCHIVE = ROOT / "columns" / "index.html"
 DATA = ROOT / "videos.json"
 
 START = "<!-- VIDEOS_START -->"
 END = "<!-- VIDEOS_END -->"
-REQUIRED = ("badge", "title", "summary", "url")
+A_START = "<!-- ARCHIVE_START -->"
+A_END = "<!-- ARCHIVE_END -->"
+REQUIRED = ("badge", "title", "summary", "url", "category")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+# /columns/ 목록의 주제 필터. 여기 없는 값이 category 에 들어오면 오류로 알려 줍니다.
+CATEGORIES = ("치과 안내", "교정치료 QNA", "관리·유지", "영상", "다이어리")
 
 # 카드마다 표시되는 작성자. 영상·칼럼은 모두 대표원장이 직접 만들었습니다.
 AUTHOR = "대표원장(치과교정과 전문의)"
@@ -62,21 +89,51 @@ def load_videos(path=DATA):
     videos = raw.get("videos") if isinstance(raw, dict) else raw
     if not isinstance(videos, list):
         sys.exit('videos.json 은 {"videos": [ ... ]} 형태여야 합니다.')
+    columns_only = raw.get("columns_only") or [] if isinstance(raw, dict) else []
+    if not isinstance(columns_only, list):
+        sys.exit('videos.json 의 "columns_only" 는 [ ... ] 형태여야 합니다.')
 
     for i, v in enumerate(videos, 1):
         if not isinstance(v, dict):
             sys.exit(f"{i}번째 영상이 객체가 아닙니다.")
         for key in REQUIRED:
             if not str(v.get(key, "")).strip():
+                if key == "category":
+                    sys.exit(
+                        f"{i}번째 영상에 'category' 값이 비어 있습니다. "
+                        f"{' / '.join(CATEGORIES)} 중 하나를 넣어 주세요."
+                    )
                 sys.exit(f"{i}번째 영상에 '{key}' 값이 비어 있습니다.")
         date = str(v.get("date", "")).strip()
         if date and not DATE_RE.match(date):
             sys.exit(f"{i}번째 영상의 date 는 2026-12-05 처럼 적어 주세요: {date!r}")
         if not str(v["url"]).startswith(("http://", "https://")):
             sys.exit(f"{i}번째 영상의 url 이 http(s) 주소가 아닙니다: {v['url']!r}")
+        if str(v["category"]).strip() not in CATEGORIES:
+            sys.exit(
+                f"{i}번째 영상의 category 는 {' / '.join(CATEGORIES)} 중 하나여야 합니다: "
+                f"{v['category']!r}"
+            )
 
-    # 날짜 최신순. 날짜가 같으면 videos.json 에 적은 순서를 그대로 둡니다(안정 정렬).
-    return sorted(videos, key=lambda v: str(v.get("date", "")).strip(), reverse=True)
+    for i, v in enumerate(columns_only, 1):
+        if not isinstance(v, dict):
+            sys.exit(f"columns_only {i}번째 항목이 객체가 아닙니다.")
+        for key in ("date", "category", "title", "summary", "url"):
+            if not str(v.get(key, "")).strip():
+                sys.exit(f"columns_only {i}번째 항목에 '{key}' 값이 비어 있습니다.")
+        if not DATE_RE.match(str(v["date"]).strip()):
+            sys.exit(f"columns_only {i}번째 항목의 date 는 2026-12-05 처럼 적어 주세요: {v['date']!r}")
+        if str(v["category"]).strip() not in CATEGORIES:
+            sys.exit(
+                f"columns_only {i}번째 항목의 category 는 {' / '.join(CATEGORIES)} 중 하나여야 합니다: "
+                f"{v['category']!r}"
+            )
+
+    def latest(items):
+        # 날짜 최신순. 날짜가 같으면 videos.json 에 적은 순서를 그대로 둡니다(안정 정렬).
+        return sorted(items, key=lambda v: str(v.get("date", "")).strip(), reverse=True)
+
+    return latest(videos), latest(videos + columns_only)
 
 
 def byline(v):
@@ -98,6 +155,7 @@ def link_label(v):
 
 
 def card(v):
+    """첫 화면(index.html #videos) 카드"""
     return (
         '<article class="vcard">'
         f'<div class="vtop"><span class="vbadge">{html.escape(str(v["badge"]).strip())}</span></div>'
@@ -110,46 +168,98 @@ def card(v):
     )
 
 
-def block(videos):
-    return "\n".join([START] + [card(v) for v in videos] + [END])
+def archive_card(v):
+    """/columns/ 전체 목록 카드. 홈페이지에 같은 글이 있으면(local) 그 글로 연결합니다."""
+    url = str(v["url"]).strip()
+    local = str(v.get("local") or "").strip()
+    if not local and url.startswith("/"):
+        local = url
+    href = local or url
+    title = str(v.get("local_title") or v["title"]).strip()
+    summary = str(v.get("local_summary") or v["summary"]).strip()
+    cat = str(v["category"]).strip()
+    date = str(v.get("date", "")).strip()
+    more = "읽기 →" if local else link_label(v)
+    target = "" if local else ' target="_blank" rel="noopener"'
+    return (
+        f'<a class="ccard" data-cat="{html.escape(cat, quote=True)}" '
+        f'href="{html.escape(href, quote=True)}"{target}>'
+        f'<div class="cmeta"><span class="ctag">{html.escape(cat)}</span>'
+        f'<time datetime="{html.escape(date, quote=True)}">{html.escape(fmt_date(date))}</time></div>'
+        f'<h2 class="ctitle">{html.escape(title)}</h2>'
+        f'<p class="csum">{html.escape(summary)}</p>'
+        f'<span class="cmore">{html.escape(more)}</span></a>'
+    )
 
 
-def splice(page, new_block):
-    if page.count(START) != 1 or page.count(END) != 1:
+def block(videos, start=START, end=END, render=card):
+    return "\n".join([start] + [render(v) for v in videos] + [end])
+
+
+def splice(page, new_block, start=START, end=END, name="index.html"):
+    if page.count(start) != 1 or page.count(end) != 1:
         sys.exit(
-            f"index.html 에서 {START} / {END} 주석을 하나씩 찾지 못했습니다 "
-            f"(현재 {page.count(START)}개 / {page.count(END)}개)."
+            f"{name} 에서 {start} / {end} 주석을 하나씩 찾지 못했습니다 "
+            f"(현재 {page.count(start)}개 / {page.count(end)}개)."
         )
-    head, rest = page.split(START, 1)
-    _, tail = rest.split(END, 1)
+    head, rest = page.split(start, 1)
+    _, tail = rest.split(end, 1)
     return head + new_block + tail
 
 
 def main():
-    ap = argparse.ArgumentParser(description="videos.json 으로 index.html 영상 목록을 갱신합니다.")
+    ap = argparse.ArgumentParser(description="videos.json 으로 index.html · columns/index.html 목록을 갱신합니다.")
     ap.add_argument("--check", action="store_true", help="파일을 고치지 않고 최신 상태인지만 확인")
     args = ap.parse_args()
 
-    videos = load_videos()
+    videos, archive_videos = load_videos()
     page = INDEX.read_text(encoding="utf-8")
-    updated = splice(page, block(videos))
+    updated = splice(page, block(videos), START, END, "index.html")
+
+    archive_page = ""
+    archive_updated = ""
+    if ARCHIVE.exists():
+        archive_page = ARCHIVE.read_text(encoding="utf-8")
+        archive_updated = splice(
+            archive_page,
+            block(archive_videos, A_START, A_END, archive_card),
+            A_START,
+            A_END,
+            "columns/index.html",
+        )
 
     if args.check:
+        ok = True
         if updated == page:
             print(f"OK — index.html 영상 목록이 videos.json 과 같습니다 (영상 {len(videos)}개).")
-            return 0
-        print(f"DIFF — index.html 영상 목록이 videos.json 과 다릅니다 (영상 {len(videos)}개). "
-              "scripts/sync_videos.py 를 실행해 갱신하세요.")
-        return 1
+        else:
+            ok = False
+            print(f"DIFF — index.html 영상 목록이 videos.json 과 다릅니다 (영상 {len(videos)}개). "
+                  "scripts/sync_videos.py 를 실행해 갱신하세요.")
+        if ARCHIVE.exists():
+            if archive_updated == archive_page:
+                print(f"OK — columns/index.html 목록이 videos.json 과 같습니다 (글 {len(archive_videos)}개).")
+            else:
+                ok = False
+                print("DIFF — columns/index.html 목록이 videos.json 과 다릅니다. "
+                      "scripts/sync_videos.py 를 실행해 갱신하세요.")
+        return 0 if ok else 1
 
-    if updated == page:
-        print(f"변경 없음 — 영상 {len(videos)}개, index.html 그대로입니다.")
+    changed = []
+    if updated != page:
+        INDEX.write_text(updated, encoding="utf-8")
+        changed.append("index.html")
+    if ARCHIVE.exists() and archive_updated != archive_page:
+        ARCHIVE.write_text(archive_updated, encoding="utf-8")
+        changed.append("columns/index.html")
+
+    if not changed:
+        print(f"변경 없음 — 영상 {len(videos)}개, 목록 그대로입니다.")
         return 0
 
-    INDEX.write_text(updated, encoding="utf-8")
-    print(f"index.html 영상 목록을 갱신했습니다 — 영상 {len(videos)}개, 날짜 최신순.")
+    print(f"{' · '.join(changed)} 목록을 갱신했습니다 — 첫 화면 {len(videos)}개 · /columns/ {len(archive_videos)}개, 날짜 최신순.")
     for v in videos:
-        print(f"  {v.get('date', '(날짜 없음)'):10s}  [{v['badge']}] {v['title']}")
+        print(f"  {v.get('date', '(날짜 없음)'):10s}  [{v['category']}] [{v['badge']}] {v['title']}")
     return 0
 
 

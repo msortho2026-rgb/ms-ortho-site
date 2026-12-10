@@ -1,9 +1,19 @@
 {
-  "_안내": "홈페이지 '진료 영상 · 칼럼' 목록의 원본입니다. 영상이나 칼럼을 추가하거나 요약을 고친 뒤 scripts/sync_videos.py 를 실행하면 index.html 의 영상 목록이 날짜 최신순으로 다시 만들어집니다. 자세한 사용법은 scripts/README-videos.md 를 보세요.",
+  "_안내": "홈페이지 '진료 영상 · 칼럼' 목록과 /columns/ 칼럼·영상 목록의 원본입니다. 영상이나 칼럼을 추가하거나 요약을 고친 뒤 scripts/sync_videos.py 를 실행하면 index.html 과 columns/index.html 목록이 날짜 최신순으로 다시 만들어집니다. 자세한 사용법은 scripts/README-videos.md 를 보세요. videos 는 첫 화면에도 나오고, columns_only 는 /columns/ 목록에만 나옵니다(홈페이지에만 있는 칼럼).",
   "videos": [
+    {
+      "date": "2026-12-10",
+      "badge": "네이버 블로그",
+      "category": "치과 안내",
+      "title": "선정릉역 직장인 치아교정, 월차 없이 1인 원장 예약제로 편하게 다니는 법",
+      "summary": "선정릉역·역삼동에서 일하는 직장인이라면 4~8주에 한 번만 내원하면 된다는 점, 1인 원장 예약제로 예약 시간에 맞춰 대기 시간을 줄이는 법, 상담 당일 결정을 재촉하지 않는 이유까지 정리한 칼럼입니다.",
+      "url": "https://blog.naver.com/msorthoclinic/224510845411",
+      "link_label": "칼럼 읽어 보기 →"
+    },
     {
       "date": "2026-12-09",
       "badge": "네이버 블로그",
+      "category": "교정치료 QNA",
       "title": "선정릉역 근처 교정치과 겨울방학 아이 교정, 성장기 1차 교정 시기와 장치 선택",
       "summary": "겨울방학에 아이 교정을 시작할지 고민된다면, 방학 일정보다 턱뼈 성장 단계와 치아 맹출 상태를 먼저 확인하는 기준, RPE와 인비절라인 IPE 장치 선택까지 진료실 질문으로 정리한 칼럼입니다.",
       "url": "https://blog.naver.com/msorthoclinic/224510100671",
@@ -12,14 +22,19 @@
     {
       "date": "2026-12-08",
       "badge": "네이버 블로그",
+      "category": "교정치료 QNA",
       "title": "40·50대 성인·중장년 치아교정 — 선정릉역치과·선릉역치과 잇몸 맞춤 교정",
       "summary": "선정릉역치과·선릉역치과에서 40·50대 중장년층 치아교정을 고민 중이라면, 잇몸뼈 상태 점검부터 앞니 벌어짐·부분교정 기준까지 확인해 보세요.",
       "url": "https://blog.naver.com/msorthoclinic/224508744197",
-      "link_label": "칼럼 읽어 보기 →"
+      "link_label": "칼럼 읽어 보기 →",
+      "local": "/columns/adult-ortho/",
+      "local_title": "40·50대 성인·중장년 치아교정, 잇몸이 약해도 가능할까요?",
+      "local_summary": "나이 제한보다 먼저 볼 것은 잇몸뼈(치조골)의 상태입니다. 40·50대 교정에서 잇몸을 살피고 힘을 조절하는 순서를 정리했습니다."
     },
     {
       "date": "2026-12-08",
       "badge": "유튜브 쇼츠",
+      "category": "영상",
       "title": "여기가 맞아? 엠에스치과교정과치과의원 원내 둘러보기",
       "summary": "선정릉역 4번 출구 도보 2분, 1시간 최대 2명 예약제로 운영되는 프라이빗 교정 공간을 26초 영상으로 먼저 만나보세요.",
       "url": "https://www.youtube.com/shorts/aGiV9rb1Bz8",
@@ -28,6 +43,7 @@
     {
       "date": "2026-12-07",
       "badge": "인스타그램 릴스",
+      "category": "영상",
       "title": "교정과 원장의 혼잣말 · 직업병 편",
       "summary": "교정과 원장의 직업병, 예쁜 얼굴을 보면 자동으로 그려지는 분석선",
       "url": "https://www.instagram.com/reel/DgpOJZBPbIK/"
@@ -35,22 +51,29 @@
     {
       "date": "2026-12-07",
       "badge": "네이버 블로그",
+      "category": "교정치료 QNA",
       "title": "치아교정, 꼭 이를 뽑아야 할까? 재교정 상담에서 느끼는 사전 상담의 중요성",
       "summary": "재교정을 고민하는 분들을 위해 발치와 비발치를 결정하기 전 정밀 검사와 공간 분석으로 확인하는 과정, 그리고 사전 상담이 중요한 이유를 짚어 주는 칼럼입니다.",
       "url": "https://blog.naver.com/msorthoclinic/224506929938",
-      "link_label": "칼럼 읽어 보기 →"
+      "link_label": "칼럼 읽어 보기 →",
+      "local": "/columns/extraction/",
+      "local_summary": "발치냐 비발치냐보다 중요한 것은 입안 공간과 얼굴의 균형입니다. 재교정 상담에서 사전 상담을 강조하는 이유를 적었습니다."
     },
     {
       "date": "2026-12-03",
       "badge": "네이버 블로그",
+      "category": "치과 안내",
       "title": "비급여 진료비 안내 읽는 법, 교정진단부터 투명교정·브라켓·MTA·유지장치까지",
       "summary": "교정진단부터 투명교정·브라켓·MTA·유지장치까지, 비급여 진료비 안내표의 칸을 항목별로 어떻게 읽으면 되는지 하나씩 짚어 주는 칼럼입니다.",
       "url": "https://blog.naver.com/msorthoclinic/224502369894",
-      "link_label": "칼럼 읽어 보기 →"
+      "link_label": "칼럼 읽어 보기 →",
+      "local": "/columns/fee-guide/",
+      "local_summary": "비급여 진료비 안내표, 칸마다 무엇을 뜻하는지 하나씩 짚어 봅니다."
     },
     {
       "date": "2026-12-03",
       "badge": "인스타그램 릴스",
+      "category": "영상",
       "title": "교정과 전문의 원장의 1:1 직접 스케일링 과정",
       "summary": "엠에스치과교정과의원에서 대표원장이 바르는 마취 후 직접 스케일링과 잇몸 상태 설명까지 1:1로 진행하는 실제 진료 과정을 담은 영상입니다.",
       "url": "https://www.instagram.com/reel/DgfMIVtPgt1/"
@@ -58,22 +81,30 @@
     {
       "date": "2026-12-01",
       "badge": "네이버 블로그",
+      "category": "교정치료 QNA",
       "title": "나이 들수록 아래 앞니가 겹치는 이유 — 치아의 '생리적 근심이동'",
       "summary": "나이가 들수록 아래 앞니가 겹치는 '생리적 근심이동'의 원인 세 가지와 정기 검진으로 치열 변화를 살피는 방법을 정리한 칼럼입니다.",
       "url": "https://blog.naver.com/msorthoclinic/224499546816",
-      "link_label": "칼럼 읽어 보기 →"
+      "link_label": "칼럼 읽어 보기 →",
+      "local": "/columns/mesial-drift/",
+      "local_summary": "나이가 들면서 아래 앞니가 겹치는 데에는 이유가 있습니다."
     },
     {
       "date": "2026-12-01",
       "badge": "네이버 블로그",
+      "category": "다이어리",
       "title": "엄마의 치열에 남은 세월 (독백체)",
       "summary": "치과교정과 의사인 딸이 엄마의 치열에 남은 세월을 돌아보며 나이 든 치아를 살피지 못한 마음을 담담하게 적은 칼럼입니다.",
       "url": "https://blog.naver.com/msorthoclinic/224499519403",
-      "link_label": "칼럼 읽어 보기 →"
+      "link_label": "칼럼 읽어 보기 →",
+      "local": "/columns/mothers-teeth/",
+      "local_title": "엄마의 치열에 남은 세월",
+      "local_summary": "치과교정과 의사인 딸이 엄마의 치열을 통해 돌아본 기록입니다."
     },
     {
       "date": "2026-12-01",
       "badge": "페이스북 릴스",
+      "category": "영상",
       "title": "개원 첫날, 선정릉역 1인 교정 스튜디오 인사",
       "summary": "일본 도호쿠대학 교정과 수료 경력을 갖춘 대표원장이 선정릉역 엠에스치과교정과의원 개원 첫날을 맞아 유쾌한 일본어 인사로 1인 전담 진료 스타일을 전하는 릴스입니다.",
       "url": "https://www.facebook.com/reel/1885413606030786"
@@ -81,6 +112,7 @@
     {
       "date": "2026-11-30",
       "badge": "인스타그램 릴스",
+      "category": "영상",
       "title": "40대 치과교정과 의사의 아래 앞니 교정 이야기",
       "summary": "치과교정과 전문의가 직접 겪은 재교정 경험을 바탕으로, 아래 앞니의 미세한 배열 변화가 인상과 구강 관리에 미치는 영향을 짧게 짚어주는 릴스입니다.",
       "url": "https://www.instagram.com/reel/DgXAPs4v1ZI/"
@@ -88,9 +120,26 @@
     {
       "date": "2026-11-30",
       "badge": "유튜브 쇼츠",
+      "category": "영상",
       "title": "안티에이징, 아래 앞니가 얼마나 중요할까요?",
       "summary": "교정과 원장이 말하는 진짜 안티에이징은 아래 앞니에서 시작됩니다.",
       "url": "https://www.youtube.com/shorts/q2lnlZi1HzE"
+    }
+  ],
+  "columns_only": [
+    {
+      "date": "2026-12-08",
+      "category": "관리·유지",
+      "title": "교정 중·유지기간 스케일링, 안쪽 면 관리가 핵심입니다",
+      "summary": "브라켓을 붙인 순간부터 유지장치를 낀 뒤까지, 치석이 쌓이는 자리가 달라집니다.",
+      "url": "/columns/scaling/"
+    },
+    {
+      "date": "2026-12-08",
+      "category": "관리·유지",
+      "title": "교정 끝난 뒤 쓰는 유지장치, 가철성·투명·부착식 종류별로 살펴보기",
+      "summary": "가철성·투명·부착식, 교정 후 쓰는 유지장치 세 가지를 하나씩 살펴봅니다.",
+      "url": "/columns/retainer/"
     }
   ]
 }
