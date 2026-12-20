@@ -2,6 +2,15 @@
   "_안내": "홈페이지 '진료 영상 · 칼럼' 목록과 /columns/ 칼럼·영상 목록의 원본입니다. 영상이나 칼럼을 추가하거나 요약을 고친 뒤 scripts/sync_videos.py 를 실행하면 index.html 과 columns/index.html 목록이 날짜 최신순으로 다시 만들어집니다. 자세한 사용법은 scripts/README-videos.md 를 보세요. videos 는 첫 화면에도 나오고, columns_only 는 /columns/ 목록에만 나옵니다(홈페이지에만 있는 칼럼).",
   "videos": [
     {
+      "date": "2026-12-20",
+      "badge": "네이버 블로그",
+      "category": "교정치료 QNA",
+      "title": "발치교정 vs 비발치교정, 꼭 이를 뽑아야 할까요? (치과교정과 전문의의 판단 기준)",
+      "summary": "치아가 겹쳤을 때 꼭 이를 뽑아야 하는지는 공간 부족량, 잇몸뼈와 치아 뿌리 상태, 어금니 교합, 옆모습과 입술 위치를 정밀진단으로 분석해 정합니다. 발치와 비발치 각각의 기준과 장단점을 치과교정과 전문의가 정리한 칼럼입니다.",
+      "url": "https://blog.naver.com/msorthoclinic/224524194205",
+      "link_label": "칼럼 읽어 보기 →"
+    },
+    {
       "date": "2026-12-19",
       "badge": "칼럼",
       "category": "교정치료 QNA",
