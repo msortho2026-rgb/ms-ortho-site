@@ -2,6 +2,15 @@
   "_안내": "홈페이지 '진료 영상 · 칼럼' 목록과 /columns/ 칼럼·영상 목록의 원본입니다. 영상이나 칼럼을 추가하거나 요약을 고친 뒤 scripts/sync_videos.py 를 실행하면 index.html 과 columns/index.html 목록이 날짜 최신순으로 다시 만들어집니다. 자세한 사용법은 scripts/README-videos.md 를 보세요. videos 는 첫 화면에도 나오고, columns_only 는 /columns/ 목록에만 나옵니다(홈페이지에만 있는 칼럼).",
   "videos": [
     {
+      "date": "2026-12-22",
+      "badge": "네이버 블로그",
+      "category": "관리·유지",
+      "title": "고정식(부착식) 유지장치 수리할 때, 가철성 유지장치를 꼭 함께 챙겨 오셔야 하는 이유",
+      "summary": "고정식(부착식) 유지장치를 수리·재부착할 때 레진 두께나 철사 위치가 조금만 달라져도 함께 쓰던 가철성(투명·철사) 유지장치가 잘 맞지 않을 수 있습니다. 수리 내원 시 가철성 유지장치를 함께 가져오면 적합도 확인과 필요한 미세 조정을 그 자리에서 한 번에 마칠 수 있습니다.",
+      "url": "https://blog.naver.com/msorthoclinic",
+      "link_label": "블로그 보기 →"
+    },
+    {
       "date": "2026-12-20",
       "badge": "네이버 블로그",
       "category": "교정치료 QNA",
