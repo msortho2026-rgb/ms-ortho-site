@@ -27,6 +27,10 @@ videos.json 의 videos 배열에 영상을 추가 · 수정 · 삭제한 뒤 실
   summary (필수)  한 줄 요약
   url (필수)      원문 주소
   link_label      (선택) 링크 문구
+  links           (선택) 같은 카드에 버튼/링크를 2개 이상 나란히 둘 때.
+                  [{"label": "유튜브", "url": "https://..."}, {"label": "릴스", "url": "https://..."}]
+                  넣으면 url·link_label 대신 이 링크들이 카드 안에 나란히 표시됩니다.
+                  (첫 번째 링크가 /columns/ 카드의 대표 링크가 되고, /columns/ 카드에는 링크들이 함께 나옵니다)
   local           (선택) 홈페이지에 같은 글이 있으면 그 주소. 예) /columns/adult-ortho/
                   -> /columns/ 목록 카드는 네이버 블로그 대신 이 주소로 연결합니다(같은 글이 두 번 보이지 않게).
   local_title     (선택) 홈페이지 글의 제목이 다를 때 /columns/ 목록에 보여 줄 제목
@@ -109,6 +113,17 @@ def load_videos(path=DATA):
             sys.exit(f"{i}번째 영상의 date 는 2026-12-05 처럼 적어 주세요: {date!r}")
         if not str(v["url"]).startswith(("http://", "https://")):
             sys.exit(f"{i}번째 영상의 url 이 http(s) 주소가 아닙니다: {v['url']!r}")
+        links = v.get("links")
+        if links is not None:
+            if not isinstance(links, list) or not links:
+                sys.exit(f"{i}번째 영상의 'links' 는 [{{\"label\": ..., \"url\": ...}}, ...] 형태의 목록이어야 합니다.")
+            for j, link in enumerate(links, 1):
+                if not isinstance(link, dict):
+                    sys.exit(f"{i}번째 영상의 links {j}번째 항목이 객체가 아닙니다.")
+                if not str(link.get("label", "")).strip():
+                    sys.exit(f"{i}번째 영상의 links {j}번째 항목에 'label' 값이 비어 있습니다.")
+                if not str(link.get("url", "")).startswith(("http://", "https://")):
+                    sys.exit(f"{i}번째 영상의 links {j}번째 항목 url 이 http(s) 주소가 아닙니다: {link.get('url')!r}")
         if str(v["category"]).strip() not in CATEGORIES:
             sys.exit(
                 f"{i}번째 영상의 category 는 {' / '.join(CATEGORIES)} 중 하나여야 합니다: "
@@ -154,16 +169,40 @@ def link_label(v):
     return label or DEFAULT_LINK_LABEL
 
 
+def links_of(v):
+    """항목의 links(다중 링크) 목록. 없으면 빈 목록."""
+    links = v.get("links")
+    if not isinstance(links, list):
+        return []
+    out = []
+    for link in links:
+        if isinstance(link, dict) and str(link.get("label", "")).strip() and str(link.get("url", "")).strip():
+            out.append((str(link["label"]).strip(), str(link["url"]).strip()))
+    return out
+
+
 def card(v):
     """첫 화면(index.html #videos) 카드"""
+    links = links_of(v)
+    if links:
+        anchor = "".join(
+            f'<a class="vlink" href="{html.escape(url, quote=True)}" '
+            f'target="_blank" rel="noopener">{html.escape(label)} →</a>'
+            for label, url in links
+        )
+        link_html = f'<div class="vlinks">{anchor}</div>'
+    else:
+        link_html = (
+            f'<a class="vlink" href="{html.escape(str(v["url"]).strip(), quote=True)}" '
+            f'target="_blank" rel="noopener">{html.escape(link_label(v))}</a>'
+        )
     return (
         '<article class="vcard">'
         f'<div class="vtop"><span class="vbadge">{html.escape(str(v["badge"]).strip())}</span></div>'
         f'<h3>{html.escape(str(v["title"]).strip())}</h3>'
         f'<p class="vsum">{html.escape(str(v["summary"]).strip())}</p>'
         f'<p class="vmeta">{byline(v)}</p>'
-        f'<a class="vlink" href="{html.escape(str(v["url"]).strip(), quote=True)}" '
-        f'target="_blank" rel="noopener">{html.escape(link_label(v))}</a>'
+        f'{link_html}'
         "</article>"
     )
 
@@ -179,13 +218,31 @@ def archive_card(v):
     summary = str(v.get("local_summary") or v["summary"]).strip()
     cat = str(v["category"]).strip()
     date = str(v.get("date", "")).strip()
+    meta = (
+        f'<div class="cmeta"><span class="ctag">{html.escape(cat)}</span>'
+        f'<time datetime="{html.escape(date, quote=True)}">{html.escape(fmt_date(date))}</time></div>'
+    )
+    links = links_of(v)
+    if links:
+        # 다중 링크 카드: 카드 전체를 하나의 <a> 로 두면 링크를 나란히 둘 수 없어 <div> 로 만들고 링크를 각각 둡니다.
+        anchor = "".join(
+            f'<a class="cmore" href="{html.escape(link_url, quote=True)}" '
+            f'target="_blank" rel="noopener">{html.escape(label)} →</a>'
+            for label, link_url in links
+        )
+        return (
+            f'<div class="ccard ccard-links" data-cat="{html.escape(cat, quote=True)}">'
+            f'{meta}'
+            f'<h2 class="ctitle">{html.escape(title)}</h2>'
+            f'<p class="csum">{html.escape(summary)}</p>'
+            f'<div class="cmore-links">{anchor}</div></div>'
+        )
     more = "읽기 →" if local else link_label(v)
     target = "" if local else ' target="_blank" rel="noopener"'
     return (
         f'<a class="ccard" data-cat="{html.escape(cat, quote=True)}" '
         f'href="{html.escape(href, quote=True)}"{target}>'
-        f'<div class="cmeta"><span class="ctag">{html.escape(cat)}</span>'
-        f'<time datetime="{html.escape(date, quote=True)}">{html.escape(fmt_date(date))}</time></div>'
+        f'{meta}'
         f'<h2 class="ctitle">{html.escape(title)}</h2>'
         f'<p class="csum">{html.escape(summary)}</p>'
         f'<span class="cmore">{html.escape(more)}</span></a>'

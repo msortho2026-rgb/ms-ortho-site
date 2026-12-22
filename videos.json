@@ -3,6 +3,18 @@
   "videos": [
     {
       "date": "2026-12-22",
+      "badge": "유튜브 쇼츠 · 인스타그램 릴스",
+      "category": "영상",
+      "title": "고정식·가철성 유지장치 수리 시 함께 챙겨 오셔야 하는 이유 (3D 안내)",
+      "summary": "고정식 유지장치 수리 시 레진이 조금만 두꺼워져도 기존 가철성 유지장치가 걸려 안 들어갈 수 있어, 수리 내원 시 반드시 함께 챙겨 오셔야 합니다.",
+      "url": "https://www.youtube.com/shorts/dpQ8sEm72ZM",
+      "links": [
+        { "label": "유튜브", "url": "https://www.youtube.com/shorts/dpQ8sEm72ZM" },
+        { "label": "릴스", "url": "https://www.instagram.com/reel/DhPaJGkPyc_/" }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "badge": "네이버 블로그",
       "category": "관리·유지",
       "title": "고정식(부착식) 유지장치 수리할 때, 가철성 유지장치를 꼭 함께 챙겨 오셔야 하는 이유",

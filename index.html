@@ -201,6 +201,9 @@ footer .disc{margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,
 .vcard p.vsum{font-size:14.5px;line-height:1.7;color:var(--sub);flex:1}
 .vcard a.vlink{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:42px;border-radius:11px;background:#f4f7f4;border:1px solid var(--line);color:var(--deep);font-size:14px;font-weight:700;text-decoration:none}
 .vcard a.vlink:hover{background:var(--deep);color:#fff;border-color:var(--deep)}
+/* 링크 2개(유튜브·릴스 등)를 한 카드에 나란히 둘 때 */
+.vcard .vlinks{display:flex;gap:10px}
+.vcard .vlinks a.vlink{flex:1;min-width:0}
 /* 영상 목록 확장: 6개까지는 그대로, 7개부터는 '더보기'로 접기 */
 .vgrid.vafter>.vcard:nth-child(n+7){display:none}
 .vgrid.vafter.vopen>.vcard:nth-child(n+7){display:flex}
@@ -579,6 +582,7 @@ footer .fnav a:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,2
 <p class="lead">유튜브·인스타그램·페이스북·네이버 블로그에 올린 원내 진료 이야기와 핵심 한 줄 요약을 한곳에 모았습니다.</p>
 <div class="vgrid" id="vgrid">
 <!-- VIDEOS_START -->
+<article class="vcard"><div class="vtop"><span class="vbadge">유튜브 쇼츠 · 인스타그램 릴스</span></div><h3>고정식·가철성 유지장치 수리 시 함께 챙겨 오셔야 하는 이유 (3D 안내)</h3><p class="vsum">고정식 유지장치 수리 시 레진이 조금만 두꺼워져도 기존 가철성 유지장치가 걸려 안 들어갈 수 있어, 수리 내원 시 반드시 함께 챙겨 오셔야 합니다.</p><p class="vmeta">대표원장(치과교정과 전문의) · <time datetime="2026-12-22">2026.12.22</time></p><div class="vlinks"><a class="vlink" href="https://www.youtube.com/shorts/dpQ8sEm72ZM" target="_blank" rel="noopener">유튜브 →</a><a class="vlink" href="https://www.instagram.com/reel/DhPaJGkPyc_/" target="_blank" rel="noopener">릴스 →</a></div></article>
 <article class="vcard"><div class="vtop"><span class="vbadge">네이버 블로그</span></div><h3>고정식(부착식) 유지장치 수리할 때, 가철성 유지장치를 꼭 함께 챙겨 오셔야 하는 이유</h3><p class="vsum">고정식(부착식) 유지장치를 수리·재부착할 때 레진 두께나 철사 위치가 조금만 달라져도 함께 쓰던 가철성(투명·철사) 유지장치가 잘 맞지 않을 수 있습니다. 수리 내원 시 가철성 유지장치를 함께 가져오면 적합도 확인과 필요한 미세 조정을 그 자리에서 한 번에 마칠 수 있습니다.</p><p class="vmeta">대표원장(치과교정과 전문의) · <time datetime="2026-12-22">2026.12.22</time></p><a class="vlink" href="https://blog.naver.com/msorthoclinic" target="_blank" rel="noopener">블로그 보기 →</a></article>
 <article class="vcard"><div class="vtop"><span class="vbadge">네이버 블로그</span></div><h3>발치교정 vs 비발치교정, 꼭 이를 뽑아야 할까요? (치과교정과 전문의의 판단 기준)</h3><p class="vsum">치아가 겹쳤을 때 꼭 이를 뽑아야 하는지는 공간 부족량, 잇몸뼈와 치아 뿌리 상태, 어금니 교합, 옆모습과 입술 위치를 정밀진단으로 분석해 정합니다. 발치와 비발치 각각의 기준과 장단점을 치과교정과 전문의가 정리한 칼럼입니다.</p><p class="vmeta">대표원장(치과교정과 전문의) · <time datetime="2026-12-20">2026.12.20</time></p><a class="vlink" href="https://blog.naver.com/msorthoclinic/224524194205" target="_blank" rel="noopener">칼럼 읽어 보기 →</a></article>
 <article class="vcard"><div class="vtop"><span class="vbadge">칼럼</span></div><h3>부착식 유지장치가 떨어졌을 때 — 절대 손으로 잡아뜯지 마세요 (당일 수리 vs 재제작 기준)</h3><p class="vsum">치아 안쪽 유지장치가 떨어졌을 때 손으로 떼어내지 않고 그대로 내원해야 당일 수리가 가능한 이유와, 철사 변형·전체 탈락 시 재제작 기준 및 비용 확인 방법을 정리했습니다.</p><p class="vmeta">대표원장(치과교정과 전문의) · <time datetime="2026-12-19">2026.12.19</time></p><a class="vlink" href="https://www.msortho.kr/columns/retainer-repair/" target="_blank" rel="noopener">칼럼 읽어 보기 →</a></article>
