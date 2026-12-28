@@ -9,11 +9,13 @@
 | 화면 | 무엇이 나오나 | 주석 |
 |---|---|---|
 | 첫 화면 `index.html` #videos | `videos` 배열 전체 (최신순, 6개까지 보이고 나머지는 「더보기」) | `<!-- VIDEOS_START -->` ~ `<!-- VIDEOS_END -->` |
-| `/columns/` 최신 칼럼 탭 | `videos` + `columns_only` 중 `tab` 이 `latest` 인 글 (최신순, 주제 필터 버튼 있음) | `<!-- LATEST_START -->` ~ `<!-- LATEST_END -->` |
-| `/columns/` 진료별 가이드 탭 | `tab` 이 `guide` 인 고정 칼럼 (최신순, 주제 필터 버튼 있음) | `<!-- GUIDES_START -->` ~ `<!-- GUIDES_END -->` |
+| `/columns/` 최신 칼럼 탭 | `tab` 이 `latest` 인 글 — 홈페이지 HTML/DOM 전문 칼럼 (최신순, 주제 필터 버튼 있음) | `<!-- LATEST_START -->` ~ `<!-- LATEST_END -->` |
+| `/columns/` 진료별 가이드 탭 | `tab` 이 `guide` 인 고정 HTML 칼럼 (최신순, 주제 필터 버튼 있음) | `<!-- GUIDES_START -->` ~ `<!-- GUIDES_END -->` |
+| `/columns/` 릴스·쇼츠 영상 탭 | `tab` 이 `video` 인 영상 링크 카드 + 외부 블로그 요약 카드 (최신순, 주제 필터 버튼 있음) | `<!-- VIDEO_START -->` ~ `<!-- VIDEO_END -->` |
 
-`tab` 을 적지 않으면 `local` 이 있거나 `url` 이 `/` 로 시작하는 고정 칼럼은 `guide`, 나머지 영상·블로그 글은 `latest` 로 자동 분류됩니다.
-블로그 글을 홈페이지 HTML 칼럼으로 옮겼지만 최신 칼럼 탭에 두고 싶으면 `"tab": "latest"` 를 따로 적습니다(예: 2026-12-28 MS-18 칼럼).
+`tab` 은 `"latest"`(최신 칼럼 — HTML/DOM 전문 글) · `"guide"`(진료별 가이드 — 고정 HTML 칼럼) · `"video"`(릴스·쇼츠 영상 — 유튜브 쇼츠·인스타 릴스·페이스북 릴스 링크와 아직 HTML로 옮기지 않은 외부 블로그 요약) 세 가지입니다.
+적지 않으면 `local` 이 있거나 `url` 이 `/` 로 시작하는 고정 칼럼은 `guide`, 나머지 영상·블로그 글은 `video` 로 자동 분류됩니다.
+블로그 글을 홈페이지 HTML 칼럼으로 옮기면 `"url": "https://www.msortho.kr/columns/<슬러그>/"`, `"local": "/columns/<슬러그>/"`, `"tab": "latest"` 로 바꿉니다(예: 2026-12-28 MS-18 칼럼, 1순위 이관 5편).
 
 ## 카드 한 개의 모양
 
@@ -56,8 +58,9 @@
    * **홈페이지에 같은 글이 이미 있으면** `"local": "/columns/adult-ortho/"` 를 넣습니다.
      그러면 `/columns/` 목록에서는 네이버 블로그 대신 홈페이지 글로 연결되어, 같은 글이 두 번 보이지 않습니다.
      홈페이지 글의 제목·요약이 다르면 `"local_title"`, `"local_summary"` 로 `/columns/` 에 보여 줄 값을 따로 적습니다.
-   * **`/columns/` 어느 탭에 둥지** `"tab": "latest"` 또는 `"tab": "guide"` 로 정합니다(선택).
-     넣지 않으면 `local` 이 있는 고정 칼럼은 `guide`(진료별 가이드), 나머지 영상·블로그 글은 `latest`(최신 칼럼)로 분류됩니다.
+   * **`/columns/` 어느 탭에 둥지** `"tab": "latest"` · `"tab": "guide"` · `"tab": "video"` 로 정합니다(선택).
+     넣지 않으면 `local` 이 있는 고정 칼럼은 `guide`(진료별 가이드), 나머지 영상·블로그 글은 `video`(릴스·쇼츠 영상)로 분류됩니다.
+     HTML 전문 페이지를 새로 만들어 최신 칼럼 탭에 올릴 때는 `"url": "https://www.msortho.kr/columns/<슬러그>/"`, `"local": "/columns/<슬러그>/"`, `"tab": "latest"` 를 함께 적습니다.
 2. 저장한 뒤, 이 폴더에서 아래 명령을 실행합니다.
    ```
    python3 scripts/sync_videos.py
@@ -86,8 +89,8 @@
 
 ## /columns/ 의 탭과 주제 필터
 
-* 상단 탭 `최신 칼럼` | `진료별 가이드` 로 새로 올라오는 칼럼과 진료별 고정 가이드를 나누어 봅니다.
-  두 탭의 카드는 모두 HTML(DOM) 안에 들어 있고, 비활성 탭은 `hidden` 속성만 붙어 있어 검색봇·AI 크롤러는 둘 다 읽습니다.
+* 상단 탭 `최신 칼럼` | `진료별 가이드` | `릴스·쇼츠 영상` 으로 홈페이지 HTML 전문 칼럼, 진료별 고정 가이드, 영상 링크·외부 블로그 요약을 나누어 봅니다.
+  세 탭의 카드는 모두 HTML(DOM) 안에 들어 있고, 비활성 탭은 `hidden` 속성만 붙어 있어 검색봇·AI 크롤러는 셋 다 읽습니다.
 * 탭 안의 버튼(`전체`, `치과 안내`, `교정치료 QNA`, `관리·유지`, `영상`, `다이어리`)을 누르면 그 주제의 글만 보입니다.
 * 버튼 옆 숫자는 그 주제의 글 개수이며 스크립트가 아니라 화면에서 자동으로 셉니다. 글이 0개인 주제 버튼은 자동으로 숨겨집니다.
 * 버튼을 눌러도 주소는 그대로이고, 자바스크립트가 꺼져 있으면 전체 목록이 그대로 보입니다(검색봇도 전체를 읽습니다).
@@ -113,7 +116,7 @@
 <!-- VIDEOS_END -->
 ```
 
-`columns/index.html` 의 두 탭 목록도 같은 방식입니다(`<!-- LATEST_START -->` ~ `<!-- LATEST_END -->`, `<!-- GUIDES_START -->` ~ `<!-- GUIDES_END -->`).
+`columns/index.html` 의 세 탭 목록도 같은 방식입니다(`<!-- LATEST_START -->` ~ `<!-- LATEST_END -->`, `<!-- GUIDES_START -->` ~ `<!-- GUIDES_END -->`, `<!-- VIDEO_START -->` ~ `<!-- VIDEO_END -->`).
 
 ## 확인만 하고 싶을 때
 
@@ -121,7 +124,7 @@
 python3 scripts/sync_videos.py --check
 ```
 
-`OK — index.html 영상 목록이 videos.json 과 같습니다 (영상 N개).` 처럼 두 줄이 나오면 서로 맞는 상태입니다.
+`OK — index.html 영상 목록이 videos.json 과 같습니다 (영상 N개).` 처럼 두 줄이 나오면 서로 맞는 상태입니다(세 탭 개수 — 최신 칼럼 · 진료별 가이드 · 릴스·쇼츠 영상 — 도 함께 표시됩니다).
 다르면 `DIFF ...` 가 나오고, 이때는 `--check` 없이 실행하면 맞춰집니다.
 
 ## 클로드(Claude)에게 맡길 때

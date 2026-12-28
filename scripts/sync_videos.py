@@ -9,8 +9,10 @@
 
 videos.json 의 videos 배열에 영상을 추가 · 수정 · 삭제한 뒤 실행하면
 1) index.html 의 <!-- VIDEOS_START --> 와 <!-- VIDEOS_END --> 사이(첫 화면 '진료 영상 · 칼럼')
-2) columns/index.html 의 <!-- LATEST_START --> ~ <!-- LATEST_END --> (최신 칼럼 탭)과
-   <!-- GUIDES_START --> ~ <!-- GUIDES_END --> (진료별 가이드 탭)
+2) columns/index.html 의 세 탭 목록
+   - <!-- LATEST_START --> ~ <!-- LATEST_END -->  (최신 칼럼 탭 — HTML/DOM 전문 글)
+   - <!-- GUIDES_START --> ~ <!-- GUIDES_END -->  (진료별 가이드 탭 — 고정 HTML 칼럼)
+   - <!-- VIDEO_START --> ~ <!-- VIDEO_END -->    (릴스·쇼츠 영상 탭 — 영상 링크 + 외부 블로그 요약)
 가 각각 날짜(date) 최신순으로 다시 만들어집니다.
 
 카드 모양(배지 + 제목 + 한 줄 요약 + 작성자·날짜 + 링크)은 항상 같습니다.
@@ -34,10 +36,11 @@ videos.json 의 videos 배열에 영상을 추가 · 수정 · 삭제한 뒤 실
                   (첫 번째 링크가 /columns/ 카드의 대표 링크가 되고, /columns/ 카드에는 링크들이 함께 나옵니다)
   local           (선택) 홈페이지에 같은 글이 있으면 그 주소. 예) /columns/adult-ortho/
                   -> /columns/ 목록 카드는 네이버 블로그 대신 이 주소로 연결합니다(같은 글이 두 번 보이지 않게).
-  tab             (선택) /columns/ 어느 탭에 보여 줄지: "latest"(최신 칼럼) 또는 "guide"(진료별 가이드).
-                  넣지 않으면 local 이 있거나 url 이 / 로 시작하는 고정 칼럼은 guide,
-                  나머지 영상·블로그 글은 latest 로 자동 분류됩니다.
-                  (예: 블로그 글을 홈페이지 HTML 칼럼으로 옮겼지만 최신 칼럼 탭에 두려면 "tab": "latest")
+  tab             (선택) /columns/ 어느 탭에 보여 줄지: "latest"(최신 칼럼) / "guide"(진료별 가이드) / "video"(릴스·쇼츠 영상).
+                  최신 칼럼 탭은 홈페이지 HTML/DOM 전문 글만, 진료별 가이드 탭은 고정 HTML 칼럼,
+                  릴스·쇼츠 영상 탭은 유튜브 쇼츠·인스타 릴스·페이스북 릴스 영상과 아직 HTML로 옮기지 않은
+                  외부 블로그 요약 카드를 모읍니다.
+                  넣지 않으면 local 이 있거나 url 이 / 로 시작하는 고정 칼럼은 guide, 나머지는 video 로 자동 분류됩니다.
   local_title     (선택) 홈페이지 글의 제목이 다를 때 /columns/ 목록에 보여 줄 제목
   local_summary   (선택) 홈페이지 글의 요약이 다를 때 /columns/ 목록에 보여 줄 요약
 
@@ -68,7 +71,9 @@ L_START = "<!-- LATEST_START -->"
 L_END = "<!-- LATEST_END -->"
 G_START = "<!-- GUIDES_START -->"
 G_END = "<!-- GUIDES_END -->"
-TABS = ("latest", "guide")
+V_START = "<!-- VIDEO_START -->"
+V_END = "<!-- VIDEO_END -->"
+TABS = ("latest", "guide", "video")
 REQUIRED = ("badge", "title", "summary", "url", "category")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
@@ -166,17 +171,17 @@ def load_videos(path=DATA):
 
 
 def tab_of(v):
-    """/columns/ 탭 분류: "latest"(최신 칼럼) 또는 "guide"(진료별 가이드).
+    """/columns/ 탭 분류: "latest"(최신 칼럼) / "guide"(진료별 가이드) / "video"(릴스·쇼츠 영상).
 
     항목에 tab 이 있으면 그 값을 따르고, 없으면 local 이 있거나 url 이 / 로 시작하는
-    고정 칼럼은 guide, 나머지 영상·블로그 글은 latest 로 분류합니다.
+    고정 칼럼은 guide, 나머지 영상·블로그 글은 video 로 분류합니다.
     """
     tab = str(v.get("tab") or "").strip()
     if tab:
         return tab
     if str(v.get("local") or "").strip() or str(v["url"]).strip().startswith("/"):
         return "guide"
-    return "latest"
+    return "video"
 
 
 def byline(v):
@@ -303,6 +308,7 @@ def main():
 
     latest_items = [v for v in archive_videos if tab_of(v) == "latest"]
     guide_items = [v for v in archive_videos if tab_of(v) == "guide"]
+    video_items = [v for v in archive_videos if tab_of(v) == "video"]
 
     archive_page = ""
     archive_updated = ""
@@ -322,6 +328,13 @@ def main():
             G_END,
             "columns/index.html",
         )
+        archive_updated = splice(
+            archive_updated,
+            block(video_items, V_START, V_END, archive_card),
+            V_START,
+            V_END,
+            "columns/index.html",
+        )
 
     if args.check:
         ok = True
@@ -334,7 +347,8 @@ def main():
         if ARCHIVE.exists():
             if archive_updated == archive_page:
                 print(f"OK — columns/index.html 목록이 videos.json 과 같습니다 "
-                      f"(최신 칼럼 {len(latest_items)}개 · 진료별 가이드 {len(guide_items)}개).")
+                      f"(최신 칼럼 {len(latest_items)}개 · 진료별 가이드 {len(guide_items)}개 · "
+                      f"릴스·쇼츠 영상 {len(video_items)}개).")
             else:
                 ok = False
                 print("DIFF — columns/index.html 목록이 videos.json 과 다릅니다. "
@@ -353,7 +367,7 @@ def main():
         print(f"변경 없음 — 영상 {len(videos)}개, 목록 그대로입니다.")
         return 0
 
-    print(f"{' · '.join(changed)} 목록을 갱신했습니다 — 첫 화면 {len(videos)}개 · /columns/ 최신 칼럼 {len(latest_items)}개 · 진료별 가이드 {len(guide_items)}개, 날짜 최신순.")
+    print(f"{' · '.join(changed)} 목록을 갱신했습니다 — 첫 화면 {len(videos)}개 · /columns/ 최신 칼럼 {len(latest_items)}개 · 진료별 가이드 {len(guide_items)}개 · 릴스·쇼츠 영상 {len(video_items)}개, 날짜 최신순.")
     for v in videos:
         print(f"  {v.get('date', '(날짜 없음)'):10s}  [{v['category']}] [{v['badge']}] {v['title']}")
     return 0
