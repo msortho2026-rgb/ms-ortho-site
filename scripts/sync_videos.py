@@ -9,8 +9,9 @@
 
 videos.json 의 videos 배열에 영상을 추가 · 수정 · 삭제한 뒤 실행하면
 1) index.html 의 <!-- VIDEOS_START --> 와 <!-- VIDEOS_END --> 사이(첫 화면 '진료 영상 · 칼럼')
-2) columns/index.html 의 <!-- ARCHIVE_START --> 와 <!-- ARCHIVE_END --> 사이(/columns/ 전체 목록)
-가 날짜(date) 최신순으로 다시 만들어집니다.
+2) columns/index.html 의 <!-- LATEST_START --> ~ <!-- LATEST_END --> (최신 칼럼 탭)과
+   <!-- GUIDES_START --> ~ <!-- GUIDES_END --> (진료별 가이드 탭)
+가 각각 날짜(date) 최신순으로 다시 만들어집니다.
 
 카드 모양(배지 + 제목 + 한 줄 요약 + 작성자·날짜 + 링크)은 항상 같습니다.
 작성자 줄은 아래 AUTHOR 값과 각 영상의 date 로 자동으로 만들어집니다.
@@ -33,6 +34,10 @@ videos.json 의 videos 배열에 영상을 추가 · 수정 · 삭제한 뒤 실
                   (첫 번째 링크가 /columns/ 카드의 대표 링크가 되고, /columns/ 카드에는 링크들이 함께 나옵니다)
   local           (선택) 홈페이지에 같은 글이 있으면 그 주소. 예) /columns/adult-ortho/
                   -> /columns/ 목록 카드는 네이버 블로그 대신 이 주소로 연결합니다(같은 글이 두 번 보이지 않게).
+  tab             (선택) /columns/ 어느 탭에 보여 줄지: "latest"(최신 칼럼) 또는 "guide"(진료별 가이드).
+                  넣지 않으면 local 이 있거나 url 이 / 로 시작하는 고정 칼럼은 guide,
+                  나머지 영상·블로그 글은 latest 로 자동 분류됩니다.
+                  (예: 블로그 글을 홈페이지 HTML 칼럼으로 옮겼지만 최신 칼럼 탭에 두려면 "tab": "latest")
   local_title     (선택) 홈페이지 글의 제목이 다를 때 /columns/ 목록에 보여 줄 제목
   local_summary   (선택) 홈페이지 글의 요약이 다를 때 /columns/ 목록에 보여 줄 요약
 
@@ -59,8 +64,11 @@ DATA = ROOT / "videos.json"
 
 START = "<!-- VIDEOS_START -->"
 END = "<!-- VIDEOS_END -->"
-A_START = "<!-- ARCHIVE_START -->"
-A_END = "<!-- ARCHIVE_END -->"
+L_START = "<!-- LATEST_START -->"
+L_END = "<!-- LATEST_END -->"
+G_START = "<!-- GUIDES_START -->"
+G_END = "<!-- GUIDES_END -->"
+TABS = ("latest", "guide")
 REQUIRED = ("badge", "title", "summary", "url", "category")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
@@ -129,6 +137,9 @@ def load_videos(path=DATA):
                 f"{i}번째 영상의 category 는 {' / '.join(CATEGORIES)} 중 하나여야 합니다: "
                 f"{v['category']!r}"
             )
+        tab = str(v.get("tab") or "").strip()
+        if tab and tab not in TABS:
+            sys.exit(f"{i}번째 영상의 tab 은 {' / '.join(TABS)} 중 하나여야 합니다: {tab!r}")
 
     for i, v in enumerate(columns_only, 1):
         if not isinstance(v, dict):
@@ -143,12 +154,29 @@ def load_videos(path=DATA):
                 f"columns_only {i}번째 항목의 category 는 {' / '.join(CATEGORIES)} 중 하나여야 합니다: "
                 f"{v['category']!r}"
             )
+        tab = str(v.get("tab") or "").strip()
+        if tab and tab not in TABS:
+            sys.exit(f"columns_only {i}번째 항목의 tab 은 {' / '.join(TABS)} 중 하나여야 합니다: {tab!r}")
 
     def latest(items):
         # 날짜 최신순. 날짜가 같으면 videos.json 에 적은 순서를 그대로 둡니다(안정 정렬).
         return sorted(items, key=lambda v: str(v.get("date", "")).strip(), reverse=True)
 
     return latest(videos), latest(videos + columns_only)
+
+
+def tab_of(v):
+    """/columns/ 탭 분류: "latest"(최신 칼럼) 또는 "guide"(진료별 가이드).
+
+    항목에 tab 이 있으면 그 값을 따르고, 없으면 local 이 있거나 url 이 / 로 시작하는
+    고정 칼럼은 guide, 나머지 영상·블로그 글은 latest 로 분류합니다.
+    """
+    tab = str(v.get("tab") or "").strip()
+    if tab:
+        return tab
+    if str(v.get("local") or "").strip() or str(v["url"]).strip().startswith("/"):
+        return "guide"
+    return "latest"
 
 
 def byline(v):
@@ -273,15 +301,25 @@ def main():
     page = INDEX.read_text(encoding="utf-8")
     updated = splice(page, block(videos), START, END, "index.html")
 
+    latest_items = [v for v in archive_videos if tab_of(v) == "latest"]
+    guide_items = [v for v in archive_videos if tab_of(v) == "guide"]
+
     archive_page = ""
     archive_updated = ""
     if ARCHIVE.exists():
         archive_page = ARCHIVE.read_text(encoding="utf-8")
         archive_updated = splice(
             archive_page,
-            block(archive_videos, A_START, A_END, archive_card),
-            A_START,
-            A_END,
+            block(latest_items, L_START, L_END, archive_card),
+            L_START,
+            L_END,
+            "columns/index.html",
+        )
+        archive_updated = splice(
+            archive_updated,
+            block(guide_items, G_START, G_END, archive_card),
+            G_START,
+            G_END,
             "columns/index.html",
         )
 
@@ -295,7 +333,8 @@ def main():
                   "scripts/sync_videos.py 를 실행해 갱신하세요.")
         if ARCHIVE.exists():
             if archive_updated == archive_page:
-                print(f"OK — columns/index.html 목록이 videos.json 과 같습니다 (글 {len(archive_videos)}개).")
+                print(f"OK — columns/index.html 목록이 videos.json 과 같습니다 "
+                      f"(최신 칼럼 {len(latest_items)}개 · 진료별 가이드 {len(guide_items)}개).")
             else:
                 ok = False
                 print("DIFF — columns/index.html 목록이 videos.json 과 다릅니다. "
@@ -314,7 +353,7 @@ def main():
         print(f"변경 없음 — 영상 {len(videos)}개, 목록 그대로입니다.")
         return 0
 
-    print(f"{' · '.join(changed)} 목록을 갱신했습니다 — 첫 화면 {len(videos)}개 · /columns/ {len(archive_videos)}개, 날짜 최신순.")
+    print(f"{' · '.join(changed)} 목록을 갱신했습니다 — 첫 화면 {len(videos)}개 · /columns/ 최신 칼럼 {len(latest_items)}개 · 진료별 가이드 {len(guide_items)}개, 날짜 최신순.")
     for v in videos:
         print(f"  {v.get('date', '(날짜 없음)'):10s}  [{v['category']}] [{v['badge']}] {v['title']}")
     return 0

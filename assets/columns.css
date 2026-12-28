@@ -74,6 +74,16 @@ figure.fig figcaption b{color:var(--sub);font-weight:700}
 .postnav b{display:block;margin-top:3px;font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.5}
 .postnav a.only{grid-column:1/-1}
 
+/* ── 상단 탭 (최신 칼럼 | 진료별 가이드) ───────────── */
+.ctabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:16px;padding:4px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.ctab{display:flex;align-items:center;justify-content:center;gap:6px;font:inherit;font-size:15px;font-weight:700;line-height:1.4;color:var(--deep);background:transparent;border:0;border-radius:10px;padding:11px 8px;cursor:pointer;transition:background .2s,color .2s}
+.ctab:hover{background:var(--soft)}
+.ctab.on{background:var(--deep);color:#fff}
+.ctab .n{font-size:11.5px;font-weight:700;color:var(--dim)}
+.ctab.on .n{color:rgba(255,255,255,.72)}
+.cpanel[hidden]{display:none}
+.cpanel>.nt{margin-top:12px}
+
 /* ── 주제 필터 ─────────────────────────────────────── */
 .cflt{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .cf{font:inherit;font-size:13px;font-weight:600;line-height:1.5;color:var(--deep);background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 14px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
